@@ -1,0 +1,78 @@
+/* Skeleton Loaders (Accessible, CLS-safe, Reduced-Motion Aware) */
+.skeleton-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.skeleton-block {
+  display: block;
+  background-color: #1c1c1c;
+  border-radius: 2px;
+}
+
+.skeleton-circle {
+  border-radius: 9999px;
+}
+
+.skeleton-shimmer {
+  background-image: linear-gradient(90deg,
+      #181818 0%,
+      #262626 45%,
+      rgba(212, 166, 65, 0.14) 50%,
+      #262626 55%,
+      #181818 100%);
+  background-size: 220% 100%;
+  animation: bomba-skeleton-shimmer 1.5s ease-in-out infinite;
+}
+
+.skeleton-pulse {
+  animation: bomba-skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+.skeleton-static {
+  background-color: #1e1e1e;
+}
+
+.skeleton-list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.45rem;
+}
+
+.skeleton-list-divided {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-structural);
+}
+
+@keyframes bomba-skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes bomba-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer,
+  .skeleton-pulse {
+    animation: none !important;
+    background-image: none !important;
+    background-color: #1e1e1e;
+    opacity: 1;
+  }
+}

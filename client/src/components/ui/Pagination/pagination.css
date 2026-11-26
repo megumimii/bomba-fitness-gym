@@ -1,0 +1,98 @@
+/* Pagination */
+.pagination-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  background-color: var(--bg-charcoal);
+  border: 1px solid var(--border-structural);
+  margin-top: 0.75rem;
+}
+
+.table-wrap + .pagination-bar {
+  margin-top: 0;
+  border-top: none;
+}
+
+.pagination-summary {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.pagination-num {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.pagination-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.pagination-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-width: 2.35rem;
+  min-height: 2.35rem;
+  padding: 0.35rem 0.65rem;
+  background-color: var(--bg-steel);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.pagination-btn:hover:not(:disabled) {
+  border-color: var(--gold-primary);
+  color: var(--gold-primary);
+}
+
+.pagination-btn.active {
+  background-color: var(--gold-primary);
+  border-color: var(--gold-primary);
+  color: var(--bg-obsidian);
+}
+
+.pagination-btn.active:hover {
+  background-color: var(--gold-bright);
+  border-color: var(--gold-bright);
+  color: var(--bg-obsidian);
+}
+
+.pagination-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+}
+
+.pagination-ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  user-select: none;
+}
+
+@media (max-width: 36rem) {
+  .pagination-bar {
+    justify-content: center;
+  }
+
+  .pagination-btn-text {
+    display: none;
+  }
+}

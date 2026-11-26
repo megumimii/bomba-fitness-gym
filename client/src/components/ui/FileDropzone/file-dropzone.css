@@ -1,0 +1,158 @@
+/* Dashed File Dropzone & Local Upload Previews */
+.dropzone-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1.5rem 1.25rem;
+  background-color: var(--bg-steel);
+  border: 1.5px dashed var(--border-strong);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.dropzone-box:hover,
+.dropzone-box:focus-visible,
+.dropzone-box.dropzone-active {
+  border-color: var(--gold-primary);
+  background-color: var(--gold-tint);
+}
+
+.dropzone-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  background-color: var(--bg-charcoal);
+  border: 1px solid var(--border-structural);
+  color: var(--gold-primary);
+}
+
+.dropzone-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.dropzone-headline {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.dropzone-hint {
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.upload-preview-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.upload-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+
+.upload-preview-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  background-color: var(--bg-steel);
+  border: 1px solid var(--border-structural);
+  min-width: 0;
+}
+
+.upload-preview-staged {
+  border-color: var(--gold-muted);
+}
+
+.upload-preview-thumb {
+  position: relative;
+  width: 3.5rem;
+  height: 3.5rem;
+  flex-shrink: 0;
+  background-color: #0d0d0d;
+  border: 1px solid var(--border-structural);
+  overflow: hidden;
+}
+
+.upload-preview-thumb img,
+.upload-preview-thumb video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.upload-preview-type-icon {
+  position: absolute;
+  bottom: 0.2rem;
+  right: 0.2rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(10, 10, 10, 0.85);
+  color: var(--gold-primary);
+}
+
+.upload-preview-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.upload-preview-name {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.upload-preview-sub {
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--gold-primary);
+}
+
+.upload-preview-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  background-color: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
+  transition: border-color var(--transition-fast), color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.upload-preview-remove:hover {
+  border-color: rgba(239, 68, 68, 0.65);
+  background-color: rgba(239, 68, 68, 0.14);
+  color: #fca5a5;
+}
+
+@media (max-width: 36rem) {
+  .upload-preview-grid {
+    grid-template-columns: 1fr;
+  }
+}

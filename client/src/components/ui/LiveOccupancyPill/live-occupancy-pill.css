@@ -1,0 +1,13 @@
+/* Live Occupancy Readout */
+.occupancy-readout {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.occupancy-count {
+  color: var(--gold-primary);
+  font-weight: 600;
+}

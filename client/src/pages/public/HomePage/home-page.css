@@ -1,0 +1,545 @@
+/* Full-Bleed Hero Banner with Gradual Fade to Black */
+.hero-banner {
+  position: relative;
+  width: 100%;
+  min-height: clamp(38rem, 90vh, 56rem);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--bg-obsidian);
+}
+
+.hero-banner-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  filter: contrast(1.06) brightness(0.92);
+}
+
+.hero-banner-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom,
+      rgba(10, 10, 10, 0.62) 0%,
+      rgba(10, 10, 10, 0.16) 28%,
+      rgba(10, 10, 10, 0.35) 54%,
+      rgba(10, 10, 10, 0.82) 80%,
+      #0a0a0a 100%);
+}
+
+.hero-banner-content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  padding: 6rem var(--edge-pad) 4.25rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hero-banner-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(3.15rem, 6.8vw, 6.5rem);
+  line-height: 0.92;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
+  max-width: 72rem;
+}
+
+.hero-banner-title span {
+  color: var(--gold-primary);
+}
+
+.hero-banner-subtitle {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(1rem, 1.8vw, 1.4rem);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #e5e5e5;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+}
+
+.hero-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.hero-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.35rem;
+  padding: 0 2.75rem;
+  background-color: #ffffff;
+  color: #0a0a0a;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.hero-cta-primary:hover {
+  background-color: var(--gold-primary);
+  color: #0a0a0a;
+}
+
+.hero-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.35rem;
+  padding: 0 2.25rem;
+  background-color: rgba(10, 10, 10, 0.6);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.hero-cta-secondary:hover {
+  border-color: var(--gold-primary);
+  color: var(--gold-primary);
+}
+
+/* Full-Width Editorial Landing Sections */
+.landing-section {
+  width: 100%;
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+  background-color: var(--bg-obsidian);
+  border-top: 1px solid var(--border-structural);
+}
+
+.landing-section-alt {
+  background-color: #070707;
+}
+
+.landing-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.5rem;
+  margin-bottom: 2.75rem;
+}
+
+.landing-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.2vw, 3.6rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 0.95;
+  color: var(--text-primary);
+}
+
+.landing-lead {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  max-width: 38rem;
+}
+
+.item-heading {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  line-height: 1.05;
+  color: var(--text-primary);
+}
+
+.item-copy {
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.status-text {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.status-text-ok {
+  color: #4ade80;
+}
+
+.status-text-warn {
+  color: #fbbf24;
+}
+
+.status-text-danger {
+  color: #f87171;
+}
+
+/* Coaches — Borderless Portraits */
+.coaches-editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.coach-editorial-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.coach-portrait-frame {
+  width: 100%;
+  aspect-ratio: 4 / 4.6;
+  overflow: hidden;
+  background-color: #131313;
+}
+
+.coach-portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.coach-editorial-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+/* Why Bomba — Full-Width Numbered Architectural Strip */
+.pillars-editorial {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--border-structural);
+  border-bottom: 1px solid var(--border-structural);
+}
+
+.pillar-editorial-col {
+  padding: 2.25rem 2rem 2.25rem 0;
+  padding-left: 2rem;
+  border-right: 1px solid var(--border-structural);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.pillar-editorial-col:first-child {
+  padding-left: 0;
+}
+
+.pillar-editorial-col:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+.pillar-editorial-num {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 0.9;
+  color: var(--gold-primary);
+  margin-bottom: 0.35rem;
+}
+
+/* Equipment — Clean Editorial Grid */
+.equipment-editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.equipment-editorial-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-structural);
+}
+
+.equipment-img-frame {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: #131313;
+}
+
+.equipment-img-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.equipment-editorial-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.equipment-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Products — Two-Column Counter Price Ledger */
+.product-ledger-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 3.5rem;
+  border-top: 1px solid var(--border-structural);
+}
+
+.product-ledger-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding-block: 1.65rem;
+  border-bottom: 1px solid var(--border-structural);
+}
+
+.product-ledger-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.product-ledger-price {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.price-figure {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--gold-primary);
+  margin-bottom: 0.3rem;
+}
+
+/* Announcements — Editorial Newspaper List */
+.announcements-editorial-list {
+  border-top: 1px solid var(--border-structural);
+}
+
+.announcement-editorial-row {
+  display: grid;
+  grid-template-columns: 14rem 1fr 14rem;
+  gap: 2rem;
+  align-items: start;
+  padding-block: 1.85rem;
+  border-bottom: 1px solid var(--border-structural);
+}
+
+.announcement-editorial-link {
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.announcement-editorial-link:hover {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.announcement-editorial-link:hover .announcement-row-title {
+  color: var(--gold-primary);
+}
+
+.announcement-row-title {
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  transition: color var(--transition-fast);
+}
+
+.announcement-col-meta,
+.announcement-col-main,
+.announcement-col-event {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.announcement-col-event {
+  text-align: right;
+}
+
+/* Pricing — Full-Width Split Slab */
+.pricing-split {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--border-structural);
+  border-bottom: 1px solid var(--border-structural);
+}
+
+.pricing-slab {
+  padding: 2.75rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pricing-slab:first-child {
+  padding-left: 0;
+  border-right: 1px solid var(--border-structural);
+}
+
+.pricing-slab:last-child {
+  padding-right: 0;
+}
+
+.pricing-slab-featured {
+  border-top: 2px solid var(--gold-primary);
+  margin-top: -1px;
+}
+
+.pricing-slab-title {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.pricing-slab-amount {
+  font-family: var(--font-display);
+  font-size: clamp(3.25rem, 5vw, 4.75rem);
+  font-weight: 800;
+  line-height: 0.95;
+  color: var(--gold-primary);
+}
+
+.pricing-slab-amount span {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  margin-left: 0.5rem;
+}
+
+/* Final CTA Band */
+.landing-cta-band {
+  width: 100%;
+  padding-block: 4.5rem;
+  background-color: var(--bg-obsidian);
+  border-top: 1px solid var(--border-structural);
+}
+
+.landing-cta-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+}
+
+@media (max-width: 68rem) {
+  .pillars-editorial {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .pillar-editorial-col {
+    padding: 1.75rem 1.25rem;
+    border-bottom: 1px solid var(--border-structural);
+  }
+
+  .pillar-editorial-col:first-child {
+    padding-left: 1.25rem;
+  }
+
+  .pillar-editorial-col:nth-child(2n) {
+    border-right: none;
+  }
+
+  .coaches-editorial-grid,
+  .equipment-editorial-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .announcement-editorial-row {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  .announcement-col-event {
+    text-align: left;
+  }
+}
+
+@media (max-width: 48rem) {
+  .hero-banner {
+    min-height: 34rem;
+  }
+
+  .hero-banner-title {
+    font-size: clamp(2.35rem, 8.5vw, 3.6rem);
+  }
+
+  .landing-heading {
+    font-size: clamp(1.75rem, 6vw, 2.35rem);
+  }
+
+  .item-heading {
+    font-size: 1.35rem;
+  }
+
+  .price-figure {
+    font-size: 1.85rem;
+  }
+
+  .pricing-slab-title {
+    font-size: 1.95rem;
+  }
+
+  .pricing-slab-amount {
+    font-size: clamp(2.4rem, 7vw, 3.25rem);
+  }
+
+  .coaches-editorial-grid,
+  .pillars-editorial,
+  .equipment-editorial-grid,
+  .product-ledger-grid,
+  .pricing-split {
+    grid-template-columns: 1fr;
+  }
+
+  .pillar-editorial-col,
+  .pricing-slab:first-child {
+    border-right: none;
+    padding-inline: 0;
+  }
+
+  .pricing-slab {
+    padding-inline: 0;
+  }
+}
+
+@media (max-width: 30rem) {
+  .hero-banner-title {
+    font-size: clamp(2rem, 9vw, 2.75rem);
+  }
+
+  .hero-banner-subtitle {
+    font-size: 0.88rem;
+  }
+}

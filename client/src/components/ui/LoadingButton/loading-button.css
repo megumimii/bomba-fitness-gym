@@ -1,0 +1,24 @@
+/* Loading Button States */
+.btn-loading,
+.btn-loading:disabled {
+  opacity: 0.72;
+  cursor: wait;
+  position: relative;
+}
+
+.btn-spinner {
+  width: 0.95em;
+  height: 0.95em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 9999px;
+  display: inline-block;
+  flex-shrink: 0;
+  animation: bomba-btn-spin 0.65s linear infinite;
+}
+
+@keyframes bomba-btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,28 @@
+/* Coach Drag-and-Drop Reorder Cards */
+.coach-card-draggable {
+  cursor: grab;
+  transition: border-color var(--transition-fast), opacity var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.coach-card-draggable:active {
+  cursor: grabbing;
+}
+
+.coach-card-dragging {
+  opacity: 0.45;
+  border-style: dashed;
+}
+
+.coach-card-drop-target {
+  border-color: var(--gold-primary);
+  background-color: var(--gold-tint);
+}
+
+.coach-order-handle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  color: var(--gold-primary);
+}
