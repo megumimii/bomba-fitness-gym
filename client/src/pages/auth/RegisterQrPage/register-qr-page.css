@@ -1,0 +1,24 @@
+.section-block.register-qr-section {
+  border-bottom: none;
+}
+
+.container.register-qr-container {
+  max-width: 34rem;
+}
+
+.panel.register-qr-panel {
+  border-color: var(--gold-muted);
+}
+
+.register-qr-title {
+  margin-top: 0.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.btn.register-qr-full-btn {
+  width: 100%;
+}
+
+.alert.register-qr-notice {
+  font-size: 0.8rem;
+}

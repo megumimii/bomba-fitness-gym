@@ -10,6 +10,7 @@ import { QRCodeDisplay } from '../../../components/ui/QRCodeDisplay/QRCodeDispla
 import { Skeleton } from '../../../components/ui/Skeleton/Skeleton.jsx';
 import { StatusBadge } from '../../../components/ui/StatusBadge/StatusBadge.jsx';
 import { formatDateTime } from '../../../utils/formatters.js';
+import './admin-client-detail.css';
 
 export function AdminClientDetail() {
   const { id } = useParams();
@@ -77,14 +78,14 @@ export function AdminClientDetail() {
   if (!client) return <Skeleton type="detail" label="Loading client dossier..." />;
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+    <div className="admin-client-detail-page">
       <div>
-        <Link to="/admin/clients" className="font-mono" style={{ fontSize: '0.8rem', color: 'var(--gold-primary)' }}>
-          <ArrowLeft size={14} style={{ display: 'inline', verticalAlign: 'text-bottom' }} /> Back to Clients
+        <Link to="/admin/clients" className="font-mono admin-client-detail-back-link">
+          <ArrowLeft size={14} className="admin-client-detail-back-icon" /> Back to Clients
         </Link>
-        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', marginTop: '0.5rem', gap: '1rem' }}>
+        <div className="admin-client-detail-header">
           <h1 className="section-title">{client.fullName}</h1>
-          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+          <div className="admin-client-detail-badges">
             <StatusBadge status={client.membershipType || 'NON_MEMBER'} />
             <StatusBadge status={client.accountStatus} />
             <StatusBadge status={client.attendanceStatus} />
@@ -101,7 +102,7 @@ export function AdminClientDetail() {
       <div className="grid-2">
         <div className="panel">
           <div className="panel-header">
-            <h2 className="font-display" style={{ fontSize: '1.45rem' }}>
+            <h2 className="font-display admin-client-detail-panel-title">
               Profile Information
             </h2>
           </div>
@@ -154,7 +155,7 @@ export function AdminClientDetail() {
                 <option value="MEMBER">Member (Monthly Membership)</option>
               </select>
             </div>
-            <div className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '1rem' }}>
+            <div className="font-mono admin-client-detail-meta">
               Registered: {formatDateTime(client.createdAt)} · Total Visits: {client.totalVisits || 0}
             </div>
             <LoadingButton type="submit" className="btn btn-primary" loading={saving} loadingText="Saving...">
@@ -163,9 +164,9 @@ export function AdminClientDetail() {
           </form>
         </div>
 
-        <div className="panel" style={{ textAlign: 'center' }}>
+        <div className="panel admin-client-detail-qr-panel">
           <div className="panel-header">
-            <h2 className="font-display" style={{ fontSize: '1.45rem' }}>
+            <h2 className="font-display admin-client-detail-panel-title">
               Member Attendance QR
             </h2>
             <LoadingButton
@@ -183,7 +184,7 @@ export function AdminClientDetail() {
             size={185}
             caption={`@${client.username} · v${client.qrTokenVersion}`}
           />
-          <div className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '0.75rem', wordBreak: 'break-all' }}>
+          <div className="font-mono admin-client-detail-qr-payload">
             {client.qrPayload}
           </div>
         </div>
@@ -191,7 +192,7 @@ export function AdminClientDetail() {
 
       <div className="panel">
         <div className="panel-header">
-          <h2 className="font-display" style={{ fontSize: '1.45rem' }}>
+          <h2 className="font-display admin-client-detail-panel-title">
             Attendance History ({sessions.length})
           </h2>
         </div>

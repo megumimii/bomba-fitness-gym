@@ -47,6 +47,7 @@ html {
   scroll-behavior: smooth;
   background-color: var(--bg-obsidian);
   color: var(--text-primary);
+  scrollbar-gutter: stable;
   scrollbar-width: thin;
   scrollbar-color: var(--gold-primary) #141414;
 }
@@ -78,7 +79,7 @@ body {
   background-color: var(--bg-obsidian);
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 img {
@@ -242,7 +243,7 @@ textarea:focus-visible {
   top: 0;
   z-index: 50;
   background-color: rgba(10, 10, 10, 0.96);
-  transition: background-color 220ms ease, border-color 220ms ease, backdrop-filter 220ms ease;
+  transition: background-color 220ms ease, backdrop-filter 220ms ease;
 }
 
 .navbar-inner {

@@ -8,6 +8,7 @@ import { Modal } from '../../../components/ui/Modal/Modal.jsx';
 import { Pagination } from '../../../components/ui/Pagination/Pagination.jsx';
 import { Skeleton } from '../../../components/ui/Skeleton/Skeleton.jsx';
 import { StatusBadge } from '../../../components/ui/StatusBadge/StatusBadge.jsx';
+import './admin-staff.css';
 
 export function AdminStaff() {
   const { user, apiFetch } = useAuth();
@@ -75,8 +76,8 @@ export function AdminStaff() {
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
+    <div className="admin-staff-page">
+      <div className="admin-staff-header">
         <div>
           <span className="eyebrow">Access Control</span>
           <h1 className="section-title">Staff & Attendants</h1>
@@ -108,7 +109,7 @@ export function AdminStaff() {
                 <th>Role</th>
                 <th>Email</th>
                 <th>Status</th>
-                <th style={{ textAlign: 'right' }}>Action</th>
+                <th className="admin-staff-col-right">Action</th>
               </tr>
             </thead>
             <tbody>
@@ -120,8 +121,8 @@ export function AdminStaff() {
                 pagination.pageItems.map((s) => (
                   <tr key={s.uid}>
                     <td>
-                      <div style={{ fontWeight: 600 }}>{s.fullName}</div>
-                      <div className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                      <div className="admin-staff-name">{s.fullName}</div>
+                      <div className="font-mono admin-staff-username">
                         @{s.username}
                       </div>
                     </td>
@@ -132,7 +133,7 @@ export function AdminStaff() {
                     <td>
                       <StatusBadge status={s.accountStatus} />
                     </td>
-                    <td style={{ textAlign: 'right' }}>
+                    <td className="admin-staff-col-right">
                       {s.uid !== user?.uid && (
                         <LoadingButton
                           type="button"
@@ -170,12 +171,12 @@ export function AdminStaff() {
             <div className="alert alert-success">
               Staff account created for <strong>{createdResult.staff.fullName}</strong>.
             </div>
-            <div className="panel" style={{ borderColor: 'var(--gold-primary)', marginBottom: '1rem' }}>
+            <div className="panel admin-staff-temp-panel">
               <div className="eyebrow">Initial Password (Shown Once)</div>
-              <div className="font-mono" style={{ fontSize: '1.4rem', color: 'var(--gold-bright)', marginBlock: '0.4rem' }}>
+              <div className="font-mono admin-staff-temp-password">
                 {createdResult.temporaryPassword}
               </div>
-              <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
+              <p className="admin-staff-temp-notice">
                 Staff member will be required to change this password on first login.
               </p>
             </div>
@@ -234,8 +235,7 @@ export function AdminStaff() {
             </div>
             <LoadingButton
               type="submit"
-              className="btn btn-primary"
-              style={{ width: '100%' }}
+              className="btn btn-primary admin-staff-submit-btn"
               loading={creating}
               loadingText="Creating..."
             >

@@ -1,6 +1,7 @@
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { Skeleton } from '../ui/Skeleton/Skeleton.jsx';
+import './protected-route.css';
 
 export function ProtectedRoute({ allowedRoles }) {
   const { user, loading } = useAuth();
@@ -8,7 +9,7 @@ export function ProtectedRoute({ allowedRoles }) {
 
   if (loading) {
     return (
-      <div className="container" style={{ paddingBlock: '3rem' }}>
+      <div className="container protected-route-loading">
         <Skeleton type="dashboard" label="Verifying session..." />
       </div>
     );

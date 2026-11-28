@@ -181,7 +181,7 @@ export function FileDropzone({
       </div>
 
       {error && (
-        <div className="alert alert-error" style={{ marginTop: '0.5rem', marginBottom: 0 }}>
+        <div className="alert alert-error dropzone-error">
           {error}
         </div>
       )}

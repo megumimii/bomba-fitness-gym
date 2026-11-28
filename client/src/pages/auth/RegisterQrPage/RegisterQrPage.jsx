@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { LoadingButton } from '../../../components/ui/LoadingButton/LoadingButton.jsx';
 import { Skeleton } from '../../../components/ui/Skeleton/Skeleton.jsx';
+import './register-qr-page.css';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
 
@@ -63,11 +64,11 @@ export function RegisterQrPage() {
   };
 
   return (
-    <section className="section-block" style={{ borderBottom: 'none' }}>
-      <div className="container" style={{ maxWidth: '34rem' }}>
-        <div className="panel" style={{ borderColor: 'var(--gold-muted)' }}>
+    <section className="section-block register-qr-section">
+      <div className="container register-qr-container">
+        <div className="panel register-qr-panel">
           <span className="eyebrow">QR Member Onboarding</span>
-          <h1 className="section-title" style={{ marginTop: '0.35rem', marginBottom: '0.75rem' }}>
+          <h1 className="section-title register-qr-title">
             Create Customer Profile
           </h1>
 
@@ -85,13 +86,13 @@ export function RegisterQrPage() {
               <div className="alert alert-success">
                 Profile created! You can now log in to view your personal attendance QR pass.
               </div>
-              <Link to="/login" className="btn btn-primary" style={{ width: '100%' }}>
+              <Link to="/login" className="btn btn-primary register-qr-full-btn">
                 Proceed to Login
               </Link>
             </div>
           ) : (
             <form onSubmit={handleSubmit}>
-              <div className="alert alert-warning" style={{ fontSize: '0.8rem' }}>
+              <div className="alert alert-warning register-qr-notice">
                 Single-use registration link verified. Complete your profile before it expires.
               </div>
               {submitError && <div className="alert alert-error">{submitError}</div>}
@@ -155,8 +156,7 @@ export function RegisterQrPage() {
 
               <LoadingButton
                 type="submit"
-                className="btn btn-primary"
-                style={{ width: '100%' }}
+                className="btn btn-primary register-qr-full-btn"
                 loading={submitting}
                 loadingText="Creating Account..."
               >

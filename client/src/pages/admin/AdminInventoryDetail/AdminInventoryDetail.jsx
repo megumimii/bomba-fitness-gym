@@ -8,6 +8,7 @@ import { Pagination } from '../../../components/ui/Pagination/Pagination.jsx';
 import { Skeleton } from '../../../components/ui/Skeleton/Skeleton.jsx';
 import { StatusBadge } from '../../../components/ui/StatusBadge/StatusBadge.jsx';
 import { formatDateTime, formatPhp } from '../../../utils/formatters.js';
+import './admin-inventory-detail.css';
 
 export function AdminInventoryDetail() {
   const { id } = useParams();
@@ -29,12 +30,12 @@ export function AdminInventoryDetail() {
   if (!product) return <Skeleton type="detail" label="Loading product history..." />;
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+    <div className="admin-inv-detail-page">
       <div>
-        <Link to="/admin/items" className="font-mono" style={{ fontSize: '0.8rem', color: 'var(--gold-primary)' }}>
-          <ArrowLeft size={14} style={{ display: 'inline', verticalAlign: 'text-bottom' }} /> Back to Inventory
+        <Link to="/admin/items" className="font-mono admin-inv-detail-back-link">
+          <ArrowLeft size={14} className="admin-inv-detail-back-icon" /> Back to Inventory
         </Link>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '0.5rem' }}>
+        <div className="admin-inv-detail-title-row">
           <h1 className="section-title">{product.name}</h1>
           <StatusBadge
             status={product.currentStock === 0 ? 'OUT_OF_STOCK' : 'AVAILABLE'}
@@ -45,7 +46,7 @@ export function AdminInventoryDetail() {
 
       <div className="panel">
         <div className="panel-header">
-          <h2 className="font-display" style={{ fontSize: '1.45rem' }}>
+          <h2 className="font-display admin-inv-detail-panel-title">
             Stock Movement Ledger
           </h2>
         </div>
@@ -70,8 +71,11 @@ export function AdminInventoryDetail() {
                     <td className="font-mono">{formatDateTime(l.createdAt)}</td>
                     <td className="font-mono">{l.actionType}</td>
                     <td
-                      className="font-mono"
-                      style={{ color: l.quantityDelta >= 0 ? 'var(--status-available)' : 'var(--status-warning)' }}
+                      className={`font-mono ${
+                        l.quantityDelta >= 0
+                          ? 'admin-inv-detail-delta-positive'
+                          : 'admin-inv-detail-delta-negative'
+                      }`}
                     >
                       {l.quantityDelta >= 0 ? `+${l.quantityDelta}` : l.quantityDelta}
                     </td>

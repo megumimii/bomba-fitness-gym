@@ -1,0 +1,47 @@
+/* Admin Announcements */
+.admin-ann-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.admin-ann-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.data-table th.admin-ann-actions-col,
+.data-table td.admin-ann-actions-col {
+  text-align: right;
+}
+
+.admin-ann-title {
+  font-weight: 600;
+}
+
+.admin-ann-summary {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.data-table td.admin-ann-meta-cell {
+  font-size: 0.78rem;
+}
+
+.admin-ann-row-actions {
+  display: inline-flex;
+  gap: 0.45rem;
+}
+
+.admin-ann-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.btn.admin-ann-submit-btn {
+  width: 100%;
+}

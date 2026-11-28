@@ -80,9 +80,9 @@ export function AnnouncementDetailPage() {
   };
 
   return (
-    <section className="section-block" style={{ borderBottom: 'none' }}>
+    <section className="section-block ann-detail-section">
       <div className="full-wrap">
-        <div style={{ marginBottom: '1.5rem' }}>
+        <div className="ann-detail-back">
           <Link to="/announcements" className="text-cta-link">
             <ArrowLeft size={16} /> Back to Announcements
           </Link>
@@ -126,7 +126,7 @@ export function AnnouncementDetailPage() {
                         <img
                           src="/assets/bomba-logo.png"
                           alt="Bomba Fitness Gym"
-                          style={{ width: '4.5rem', height: '4.5rem', objectFit: 'contain', opacity: 0.7 }}
+                          className="ann-detail-fallback-logo"
                         />
                         <span className="meta-line-gold">{announcement.category}</span>
                       </div>
@@ -191,11 +191,11 @@ export function AnnouncementDetailPage() {
                       aria-hidden="true"
                       className="announcement-source-icon"
                     />
-                    <span className="font-mono" style={{ fontSize: '0.76rem', color: 'var(--text-primary)' }}>
+                    <span className="font-mono ann-detail-source-name">
                       Bomba Fitness Gym
                     </span>
                     <span className="utility-sep">·</span>
-                    <span className="font-mono" style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+                    <span className="font-mono ann-detail-source-date">
                       {formatDateTime(announcement.publishedAt || announcement.createdAt)}
                     </span>
                   </div>
@@ -224,7 +224,7 @@ export function AnnouncementDetailPage() {
                     <Clock size={13} /> {readMins} min read
                   </span>
                   {announcement.eventDate && (
-                    <span className="announcement-info-item" style={{ color: 'var(--gold-primary)' }}>
+                    <span className="announcement-info-item ann-detail-event-info">
                       <Calendar size={13} /> Event: {formatDateTime(announcement.eventDate)}
                     </span>
                   )}
@@ -242,7 +242,7 @@ export function AnnouncementDetailPage() {
             {recent.length > 0 && (
               <section className="recent-announcements-section">
                 <div className="recent-announcements-head">
-                  <h2 className="font-display" style={{ fontSize: 'clamp(1.65rem, 2.8vw, 2.25rem)' }}>
+                  <h2 className="font-display ann-detail-recent-heading">
                     Recent Announcements
                   </h2>
                   <Link to="/announcements" className="text-cta-link">
@@ -286,7 +286,7 @@ export function AnnouncementDetailPage() {
                           <h3 className="recent-announcement-title">{item.title}</h3>
                           <p className="recent-announcement-excerpt">{item.summary}</p>
                           <div className="recent-announcement-foot font-mono">
-                            <span style={{ color: 'var(--gold-primary)' }}>{item.category}</span>
+                            <span className="ann-detail-recent-category">{item.category}</span>
                             <span className="utility-sep">·</span>
                             <span>{estimateReadMinutes(`${item.summary} ${item.content}`)} min read</span>
                           </div>

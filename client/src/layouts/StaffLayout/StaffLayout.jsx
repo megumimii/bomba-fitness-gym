@@ -64,7 +64,7 @@ export function StaffLayout({ mode = 'ADMIN' }) {
           <Link to="/" className="brand-lockup" onClick={() => setMenuOpen(false)}>
             <img src="/assets/bomba-logo.png" alt="Bomba Fitness" className="brand-logo" />
             <div>
-              <div className="brand-name" style={{ fontSize: '1.2rem' }}>
+              <div className="brand-name staff-brand-name">
                 BOMBA OPS
               </div>
               <div className="brand-sub">{mode} PANEL</div>
@@ -101,15 +101,14 @@ export function StaffLayout({ mode = 'ADMIN' }) {
           </nav>
 
           <div className="staff-sidebar-footer">
-            <div style={{ fontSize: '0.85rem', fontWeight: 600 }}>{user?.fullName}</div>
-            <div className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--gold-primary)', marginBottom: '0.75rem' }}>
+            <div className="staff-user-name">{user?.fullName}</div>
+            <div className="font-mono staff-user-role">
               {user?.role} · @{user?.username}
             </div>
-            <div style={{ display: 'flex', gap: '0.5rem' }}>
+            <div className="staff-footer-actions">
               <Link
                 to="/"
-                className="btn btn-secondary btn-sm"
-                style={{ flex: 1 }}
+                className="btn btn-secondary btn-sm staff-public-link"
                 onClick={() => setMenuOpen(false)}
               >
                 Public Site
@@ -131,7 +130,7 @@ export function StaffLayout({ mode = 'ADMIN' }) {
 
       <div className="staff-main">
         <header className="staff-topbar">
-          <div className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
+          <div className="font-mono staff-topbar-label">
             BOMBA FITNESS GYM · TURO, BOCAUE, BULACAN
           </div>
           <LiveOccupancyPill count={currentOccupancy} />

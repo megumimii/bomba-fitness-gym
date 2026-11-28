@@ -1,0 +1,52 @@
+/* Admin Equipment Registry */
+.admin-eq-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.admin-eq-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.admin-eq-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.data-table th.admin-eq-actions-col,
+.data-table td.admin-eq-actions-col {
+  text-align: right;
+}
+
+.admin-eq-name-link {
+  font-weight: 600;
+  color: var(--gold-primary);
+}
+
+.badge.admin-eq-archived-badge {
+  margin-left: 0.5rem;
+}
+
+.data-table td.admin-eq-category-cell {
+  font-size: 0.78rem;
+}
+
+.data-table td.admin-eq-notes-cell {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  max-width: 20rem;
+}
+
+.admin-eq-row-actions {
+  display: inline-flex;
+  gap: 0.45rem;
+}
+
+.btn.admin-eq-submit-btn {
+  width: 100%;
+}

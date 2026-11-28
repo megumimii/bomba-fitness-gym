@@ -1,0 +1,35 @@
+/* Admin Inventory Detail */
+.admin-inv-detail-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.admin-inv-detail-back-link {
+  font-size: 0.8rem;
+  color: var(--gold-primary);
+}
+
+.admin-inv-detail-back-icon {
+  display: inline;
+  vertical-align: text-bottom;
+}
+
+.admin-inv-detail-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+.admin-inv-detail-panel-title {
+  font-size: 1.45rem;
+}
+
+.data-table td.admin-inv-detail-delta-positive {
+  color: var(--status-available);
+}
+
+.data-table td.admin-inv-detail-delta-negative {
+  color: var(--status-warning);
+}

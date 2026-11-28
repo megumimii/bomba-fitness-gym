@@ -9,6 +9,7 @@ import { Skeleton } from '../../../components/ui/Skeleton/Skeleton.jsx';
 import { useDebounce } from '../../../hooks/useDebounce.js';
 import { usePagination } from '../../../hooks/usePagination.js';
 import { formatDateTime } from '../../../utils/formatters.js';
+import './announcements-page.css';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
 
@@ -34,7 +35,7 @@ export function AnnouncementsPage() {
   const pagination = usePagination(announcements, 6, `${debouncedSearch}|${category}`);
 
   return (
-    <section className="section-block" style={{ borderBottom: 'none' }}>
+    <section className="section-block announcements-page-section">
       <div className="container">
         <div className="section-header-row">
           <div>
@@ -65,7 +66,7 @@ export function AnnouncementsPage() {
           <EmptyState description="No announcements match your current search or category." />
         ) : (
           <>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+            <div className="announcements-page-list">
               {pagination.pageItems.map((ann) => {
                 const mediaList =
                   Array.isArray(ann.media) && ann.media.length > 0
@@ -76,10 +77,10 @@ export function AnnouncementsPage() {
                 const leadMedia = mediaList[0] || null;
                 return (
                   <article key={ann.id} className="panel">
-                    <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '0.75rem', marginBottom: '0.75rem' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+                    <div className="announcements-page-card-head">
+                      <div className="announcements-page-card-meta">
                         <span className="badge badge-gold">{ann.category}</span>
-                        <span className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                        <span className="font-mono announcements-page-published">
                           Published {formatDateTime(ann.publishedAt || ann.createdAt)}
                         </span>
                       </div>
@@ -90,8 +91,8 @@ export function AnnouncementsPage() {
                       )}
                     </div>
 
-                    <h2 className="font-display" style={{ fontSize: '1.9rem', marginBottom: '0.5rem' }}>
-                      <Link to={`/announcements/${ann.id}`} style={{ color: 'inherit' }}>
+                    <h2 className="font-display announcements-page-card-title">
+                      <Link to={`/announcements/${ann.id}`} className="announcements-page-title-link">
                         {ann.title}
                       </Link>
                     </h2>
@@ -102,20 +103,20 @@ export function AnnouncementsPage() {
                           controls
                           playsInline
                           preload="metadata"
-                          style={{ maxHeight: '20rem', width: '100%', objectFit: 'cover', marginBottom: '1rem', border: '1px solid var(--border-structural)', backgroundColor: '#000' }}
+                          className="announcements-page-video"
                         />
                       ) : (
                         <img
                           src={leadMedia.url}
                           alt={ann.title}
-                          style={{ maxHeight: '20rem', objectFit: 'cover', marginBottom: '1rem', border: '1px solid var(--border-structural)' }}
+                          className="announcements-page-image"
                         />
                       )
                     )}
-                    <p style={{ color: 'var(--text-primary)', fontWeight: 500, marginBottom: '0.5rem' }}>
+                    <p className="announcements-page-summary">
                       {ann.summary}
                     </p>
-                    <p style={{ color: 'var(--text-secondary)', fontSize: '0.94rem', whiteSpace: 'pre-line', marginBottom: '0.85rem' }}>
+                    <p className="announcements-page-content">
                       {ann.content}
                     </p>
                     <Link to={`/announcements/${ann.id}`} className="text-cta-link">

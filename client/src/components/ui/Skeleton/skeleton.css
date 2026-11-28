@@ -46,6 +46,275 @@
   border-bottom: 1px solid var(--border-structural);
 }
 
+.skeleton-avatar-default {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.skeleton-rect-default {
+  width: 100%;
+  height: 10rem;
+}
+
+.skeleton-text-stack {
+  gap: 0.55rem;
+}
+
+.skeleton-text-line {
+  height: 0.9rem;
+  width: 100%;
+}
+
+.skeleton-text-line-short {
+  width: 68%;
+}
+
+.skeleton-table-head-bar {
+  height: 0.72rem;
+  width: 60%;
+}
+
+.skeleton-table-cell {
+  height: 0.85rem;
+}
+
+.skeleton-col-w-0 {
+  width: 72%;
+}
+
+.skeleton-col-w-1 {
+  width: 54%;
+}
+
+.skeleton-col-w-2 {
+  width: 62%;
+}
+
+.skeleton-col-w-3 {
+  width: 48%;
+}
+
+.skeleton-col-w-4 {
+  width: 68%;
+}
+
+.skeleton-col-w-5 {
+  width: 40%;
+}
+
+.skeleton-stat-label {
+  height: 0.7rem;
+  width: 55%;
+}
+
+.skeleton-stat-value {
+  height: 2.25rem;
+  width: 42%;
+  margin-top: 0.75rem;
+}
+
+.skeleton-stat-sub {
+  height: 0.7rem;
+  width: 70%;
+  margin-top: 0.65rem;
+}
+
+.skeleton-card-media {
+  height: 14rem;
+  width: 100%;
+  border-radius: 0;
+}
+
+.catalog-body.skeleton-card-body {
+  gap: 0.75rem;
+}
+
+.skeleton-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.skeleton-card-eyebrow {
+  height: 0.72rem;
+  width: 38%;
+}
+
+.skeleton-card-badge {
+  height: 1.15rem;
+  width: 28%;
+}
+
+.skeleton-card-title {
+  height: 1.35rem;
+  width: 78%;
+}
+
+.skeleton-card-line {
+  height: 0.82rem;
+  width: 100%;
+}
+
+.skeleton-card-line-last {
+  width: 64%;
+}
+
+.skeleton-card-footer {
+  border-top: 1px solid var(--border-structural);
+  padding-top: 0.75rem;
+  margin-top: auto;
+}
+
+.skeleton-card-footer-bar {
+  height: 1.6rem;
+  width: 36%;
+}
+
+.skeleton-list-stack {
+  gap: 0.85rem;
+}
+
+.skeleton-list-avatar {
+  width: 2.4rem;
+  height: 2.4rem;
+  flex-shrink: 0;
+}
+
+.skeleton-list-lines {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.skeleton-list-title-even {
+  height: 0.95rem;
+  width: 62%;
+}
+
+.skeleton-list-title-odd {
+  height: 0.95rem;
+  width: 50%;
+}
+
+.skeleton-list-sub-even {
+  height: 0.75rem;
+  width: 85%;
+}
+
+.skeleton-list-sub-odd {
+  height: 0.75rem;
+  width: 72%;
+}
+
+.skeleton-list-trailing {
+  height: 1.35rem;
+  width: 5.5rem;
+  flex-shrink: 0;
+}
+
+.skeleton-section-stack {
+  gap: 1.5rem;
+}
+
+.skeleton-detail-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.skeleton-detail-back {
+  height: 0.8rem;
+  width: 9rem;
+}
+
+.skeleton-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.skeleton-detail-title {
+  height: 2.2rem;
+  width: 18rem;
+}
+
+.skeleton-detail-badge {
+  height: 1.5rem;
+  width: 7rem;
+}
+
+.skeleton-detail-panel {
+  gap: 0.9rem;
+}
+
+.skeleton-detail-panel-title {
+  height: 1.25rem;
+  width: 45%;
+}
+
+.skeleton-detail-field {
+  height: 2.4rem;
+  width: 100%;
+}
+
+.skeleton-detail-media {
+  height: 11rem;
+  width: 100%;
+}
+
+.skeleton-detail-caption {
+  height: 0.85rem;
+  width: 72%;
+}
+
+.skeleton-dash-title-group {
+  gap: 0.5rem;
+}
+
+.skeleton-dash-eyebrow {
+  height: 0.75rem;
+  width: 8rem;
+}
+
+.skeleton-dash-heading {
+  height: 2.25rem;
+  width: 16rem;
+}
+
+.skeleton-dash-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.skeleton-dash-action-lg {
+  height: 2.4rem;
+  width: 12rem;
+}
+
+.skeleton-dash-action-sm {
+  height: 2.4rem;
+  width: 9rem;
+}
+
+.skeleton-panel-title-sm {
+  height: 1.3rem;
+  width: 45%;
+  margin-bottom: 1.25rem;
+}
+
+.skeleton-panel-title-md {
+  height: 1.3rem;
+  width: 50%;
+  margin-bottom: 1.25rem;
+}
+
+.skeleton-chart-area {
+  height: 240px;
+  width: 100%;
+}
+
 @keyframes bomba-skeleton-shimmer {
   0% {
     background-position: 200% 0;

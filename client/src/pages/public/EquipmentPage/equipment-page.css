@@ -1,0 +1,30 @@
+.section-block.equipment-page-section {
+  border-bottom: none;
+}
+
+.equipment-page-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.equipment-page-category {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.equipment-page-card-title {
+  font-size: 1.5rem;
+}
+
+.equipment-page-card-desc {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.alert.equipment-page-maintenance-alert {
+  margin-top: auto;
+  margin-bottom: 0;
+  font-size: 0.8rem;
+}

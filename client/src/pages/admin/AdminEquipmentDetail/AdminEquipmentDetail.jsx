@@ -9,6 +9,7 @@ import { Pagination } from '../../../components/ui/Pagination/Pagination.jsx';
 import { Skeleton } from '../../../components/ui/Skeleton/Skeleton.jsx';
 import { StatusBadge } from '../../../components/ui/StatusBadge/StatusBadge.jsx';
 import { formatDateTime } from '../../../utils/formatters.js';
+import './admin-equipment-detail.css';
 
 export function AdminEquipmentDetail() {
   const { id } = useParams();
@@ -55,16 +56,16 @@ export function AdminEquipmentDetail() {
   if (!equipment) return <Skeleton type="detail" label="Loading equipment details..." />;
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+    <div className="admin-eq-detail-page">
       <div>
-        <Link to="/admin/equipment" className="font-mono" style={{ fontSize: '0.8rem', color: 'var(--gold-primary)' }}>
-          <ArrowLeft size={14} style={{ display: 'inline', verticalAlign: 'text-bottom' }} /> Back to Equipment
+        <Link to="/admin/equipment" className="font-mono admin-eq-detail-back-link">
+          <ArrowLeft size={14} className="admin-eq-detail-back-icon" /> Back to Equipment
         </Link>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '0.5rem' }}>
+        <div className="admin-eq-detail-title-row">
           <h1 className="section-title">{equipment.name}</h1>
           <StatusBadge status={equipment.status} />
         </div>
-        <div className="font-mono" style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>
+        <div className="font-mono admin-eq-detail-meta">
           {equipment.category} · Added {formatDateTime(equipment.dateAdded)}
         </div>
       </div>
@@ -78,7 +79,7 @@ export function AdminEquipmentDetail() {
       <div className="grid-2">
         <div className="panel">
           <div className="panel-header">
-            <h2 className="font-display" style={{ fontSize: '1.45rem' }}>
+            <h2 className="font-display admin-eq-detail-panel-title">
               Equipment Info
             </h2>
           </div>
@@ -86,20 +87,20 @@ export function AdminEquipmentDetail() {
             <img
               src={equipment.imageUrl}
               alt={equipment.name}
-              style={{ maxHeight: '14rem', objectFit: 'cover', marginBottom: '1rem', border: '1px solid var(--border-structural)' }}
+              className="admin-eq-detail-image"
             />
           )}
-          <p style={{ color: 'var(--text-secondary)', marginBottom: '0.75rem' }}>
+          <p className="admin-eq-detail-description">
             {equipment.description || 'No description provided.'}
           </p>
-          <div className="font-mono" style={{ fontSize: '0.8rem', color: 'var(--gold-primary)' }}>
+          <div className="font-mono admin-eq-detail-latest-note">
             Latest Note: {equipment.notes || 'None'}
           </div>
         </div>
 
         <div className="panel">
           <div className="panel-header">
-            <h2 className="font-display" style={{ fontSize: '1.45rem' }}>
+            <h2 className="font-display admin-eq-detail-panel-title">
               Record Maintenance / Status Event
             </h2>
           </div>
@@ -132,7 +133,7 @@ export function AdminEquipmentDetail() {
 
       <div className="panel">
         <div className="panel-header">
-          <h2 className="font-display" style={{ fontSize: '1.45rem' }}>
+          <h2 className="font-display admin-eq-detail-panel-title">
             Maintenance & Status History
           </h2>
         </div>

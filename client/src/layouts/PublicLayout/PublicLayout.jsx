@@ -49,7 +49,7 @@ export function PublicLayout() {
         : '/portal';
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', width: '100%' }}>
+    <div className="public-shell">
       {/* Top Utility Strip — Flush Edge-to-Edge */}
       <div className="utility-bar">
         <div className="utility-bar-left">
@@ -132,7 +132,7 @@ export function PublicLayout() {
         </div>
       </header>
 
-      <main style={{ flex: 1, width: '100%' }}>
+      <main className="public-main">
         <Outlet context={{ currentOccupancy }} />
       </main>
 
@@ -140,19 +140,18 @@ export function PublicLayout() {
         <div className="full-wrap">
           <div className="footer-grid">
             <div>
-              <div className="brand-lockup" style={{ marginBottom: '1rem' }}>
+              <div className="brand-lockup footer-brand-lockup">
                 <img
                   src="/assets/bomba-logo.png"
                   alt="Bomba Fitness Gym"
-                  className="brand-logo-clean"
-                  style={{ width: '3.25rem', height: '3.25rem' }}
+                  className="brand-logo-clean footer-brand-logo"
                 />
                 <div>
                   <div className="brand-name">BOMBA FITNESS GYM</div>
                   <div className="brand-sub">EST. 2026 · TURO, BOCAUE, BULACAN</div>
                 </div>
               </div>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', maxWidth: '24rem' }}>
+              <p className="footer-tagline">
                 Serious iron, disciplined coaching, and an ego-free local lifting floor in Turo,
                 Bocaue, Bulacan.
               </p>
@@ -189,7 +188,7 @@ export function PublicLayout() {
                   href={GYM_INFO.facebookUrl}
                   target="_blank"
                   rel="noreferrer"
-                  style={{ color: 'var(--gold-primary)' }}
+                  className="footer-fb-link"
                 >
                   Official Facebook Page ↗
                 </a>

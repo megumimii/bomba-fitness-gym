@@ -58,7 +58,14 @@ export function Skeleton({
 
   // Inline <tr> rows for existing <tbody> elements (keeps real table headers visible)
   if (type === 'table-rows') {
-    const colWidths = ['72%', '54%', '62%', '48%', '68%', '40%'];
+    const colWidthClasses = [
+      'skeleton-col-w-0',
+      'skeleton-col-w-1',
+      'skeleton-col-w-2',
+      'skeleton-col-w-3',
+      'skeleton-col-w-4',
+      'skeleton-col-w-5'
+    ];
     return (
       <>
         {items(rows).map((r) => (
@@ -66,12 +73,8 @@ export function Skeleton({
             {items(columns).map((c) => (
               <td key={c}>
                 <span
-                  className={blockClass()}
-                  style={{
-                    height: '0.85rem',
-                    width: colWidths[(r + c) % colWidths.length],
-                    borderRadius: radius
-                  }}
+                  className={blockClass(`skeleton-table-cell ${colWidthClasses[(r + c) % colWidthClasses.length]}`)}
+                  style={radius ? { borderRadius: radius } : undefined}
                 />
               </td>
             ))}
@@ -83,33 +86,34 @@ export function Skeleton({
 
   // Primitive: circle / avatar
   if (type === 'circle' || type === 'avatar') {
-    const dim = size || width || height || '2.75rem';
+    const dim = size || width || height;
+    const inlineStyle = dim || Object.keys(style).length > 0 ? { ...(dim ? { width: dim, height: dim } : {}), ...style } : undefined;
     return (
       <span
         role="status"
         aria-busy="true"
         aria-label={label}
-        className={`${blockClass('skeleton-circle')} ${className}`.trim()}
-        style={{ width: dim, height: dim, ...style }}
+        className={`${blockClass('skeleton-circle skeleton-avatar-default')} ${className}`.trim()}
+        style={inlineStyle}
       />
     );
   }
 
   // Primitive: rect / image
   if (type === 'rect' || type === 'image') {
+    const rectStyle = {
+      ...(width ? { width } : {}),
+      ...(aspectRatio ? { height: 'auto', aspectRatio } : height ? { height } : {}),
+      ...(radius ? { borderRadius: radius } : {}),
+      ...style
+    };
     return (
       <div
         role="status"
         aria-busy="true"
         aria-label={label}
-        className={`${blockClass()} ${className}`.trim()}
-        style={{
-          width: width || '100%',
-          height: aspectRatio ? undefined : height || '10rem',
-          aspectRatio,
-          borderRadius: radius,
-          ...style
-        }}
+        className={`${blockClass('skeleton-rect-default')} ${className}`.trim()}
+        style={Object.keys(rectStyle).length > 0 ? rectStyle : undefined}
       >
         <span className="sr-only">{label}</span>
       </div>
@@ -118,27 +122,32 @@ export function Skeleton({
 
   // Primitive: text lines
   if (type === 'text') {
+    const stackStyle = { ...(gap ? { gap } : {}), ...style };
     return (
       <div
         role="status"
         aria-busy="true"
         aria-label={label}
-        className={`skeleton-stack ${className}`.trim()}
-        style={{ gap: gap || '0.55rem', ...style }}
+        className={`skeleton-stack skeleton-text-stack ${className}`.trim()}
+        style={Object.keys(stackStyle).length > 0 ? stackStyle : undefined}
       >
         <span className="sr-only">{label}</span>
-        {items(lines).map((i) => (
-          <span
-            key={i}
-            aria-hidden="true"
-            className={blockClass()}
-            style={{
-              height: height || '0.9rem',
-              width: i === lines - 1 && lines > 1 ? '68%' : width || '100%',
-              borderRadius: radius
-            }}
-          />
-        ))}
+        {items(lines).map((i) => {
+          const isShortLast = i === lines - 1 && lines > 1;
+          const lineStyle = {
+            ...(height ? { height } : {}),
+            ...(!isShortLast && width ? { width } : {}),
+            ...(radius ? { borderRadius: radius } : {})
+          };
+          return (
+            <span
+              key={i}
+              aria-hidden="true"
+              className={blockClass(`skeleton-text-line ${isShortLast ? 'skeleton-text-line-short' : ''}`)}
+              style={Object.keys(lineStyle).length > 0 ? lineStyle : undefined}
+            />
+          );
+        })}
       </div>
     );
   }
@@ -152,20 +161,14 @@ export function Skeleton({
         aria-busy="true"
         aria-label={label}
         className={`${gridClass} ${className}`.trim()}
-        style={style}
+        style={Object.keys(style).length > 0 ? style : undefined}
       >
         <span className="sr-only">{label}</span>
         {items(count).map((i) => (
           <div key={i} className="stat-card" aria-hidden="true">
-            <span className={blockClass()} style={{ height: '0.7rem', width: '55%' }} />
-            <span
-              className={blockClass()}
-              style={{ height: '2.25rem', width: '42%', marginTop: '0.75rem' }}
-            />
-            <span
-              className={blockClass()}
-              style={{ height: '0.7rem', width: '70%', marginTop: '0.65rem' }}
-            />
+            <span className={blockClass('skeleton-stat-label')} />
+            <span className={blockClass('skeleton-stat-value')} />
+            <span className={blockClass('skeleton-stat-sub')} />
           </div>
         ))}
       </div>
@@ -176,45 +179,35 @@ export function Skeleton({
   if (type === 'card') {
     const gridClass =
       columns === 1 ? 'skeleton-stack' : columns === 2 ? 'grid-2' : columns === 4 ? 'grid-4' : 'grid-3';
+    const cardWrapStyle = { ...(gap ? { gap } : {}), ...style };
+    const mediaStyle = imageHeight && imageHeight !== '14rem' ? { height: imageHeight } : undefined;
     return (
       <div
         role="status"
         aria-busy="true"
         aria-label={label}
         className={`${gridClass} ${className}`.trim()}
-        style={{ ...(gap ? { gap } : {}), ...style }}
+        style={Object.keys(cardWrapStyle).length > 0 ? cardWrapStyle : undefined}
       >
         <span className="sr-only">{label}</span>
         {items(count).map((i) => (
           <div key={i} className="catalog-card" aria-hidden="true">
-            {showImage && (
-              <div
-                className={blockClass()}
-                style={{ height: imageHeight, width: '100%', borderRadius: 0 }}
-              />
-            )}
-            <div className="catalog-body" style={{ gap: '0.75rem' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.75rem' }}>
-                <span className={blockClass()} style={{ height: '0.72rem', width: '38%' }} />
-                <span className={blockClass()} style={{ height: '1.15rem', width: '28%' }} />
+            {showImage && <div className={blockClass('skeleton-card-media')} style={mediaStyle} />}
+            <div className="catalog-body skeleton-card-body">
+              <div className="skeleton-card-top">
+                <span className={blockClass('skeleton-card-eyebrow')} />
+                <span className={blockClass('skeleton-card-badge')} />
               </div>
-              <span className={blockClass()} style={{ height: '1.35rem', width: '78%' }} />
+              <span className={blockClass('skeleton-card-title')} />
               {items(lines).map((l) => (
                 <span
                   key={l}
-                  className={blockClass()}
-                  style={{ height: '0.82rem', width: l === lines - 1 ? '64%' : '100%' }}
+                  className={blockClass(`skeleton-card-line ${l === lines - 1 ? 'skeleton-card-line-last' : ''}`)}
                 />
               ))}
               {showFooter && (
-                <div
-                  style={{
-                    borderTop: '1px solid var(--border-structural)',
-                    paddingTop: '0.75rem',
-                    marginTop: 'auto'
-                  }}
-                >
-                  <span className={blockClass()} style={{ height: '1.6rem', width: '36%' }} />
+                <div className="skeleton-card-footer">
+                  <span className={blockClass('skeleton-card-footer-bar')} />
                 </div>
               )}
             </div>
@@ -226,13 +219,14 @@ export function Skeleton({
 
   // Composite: stacked list rows (announcements / ledgers / activity feeds)
   if (type === 'list') {
+    const listWrapStyle = { ...(gap ? { gap } : {}), ...style };
     return (
       <div
         role="status"
         aria-busy="true"
         aria-label={label}
-        className={`skeleton-stack ${className}`.trim()}
-        style={{ gap: gap || '0.85rem', ...style }}
+        className={`skeleton-stack skeleton-list-stack ${className}`.trim()}
+        style={Object.keys(listWrapStyle).length > 0 ? listWrapStyle : undefined}
       >
         <span className="sr-only">{label}</span>
         {items(rows).map((i) => (
@@ -241,22 +235,12 @@ export function Skeleton({
             aria-hidden="true"
             className={divided ? 'skeleton-list-row skeleton-list-divided' : 'skeleton-list-row'}
           >
-            {showAvatar && (
-              <span
-                className={blockClass('skeleton-circle')}
-                style={{ width: '2.4rem', height: '2.4rem', flexShrink: 0 }}
-              />
-            )}
-            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-              <span className={blockClass()} style={{ height: '0.95rem', width: i % 2 === 0 ? '62%' : '50%' }} />
-              <span className={blockClass()} style={{ height: '0.75rem', width: i % 2 === 0 ? '85%' : '72%' }} />
+            {showAvatar && <span className={blockClass('skeleton-circle skeleton-list-avatar')} />}
+            <div className="skeleton-list-lines">
+              <span className={blockClass(i % 2 === 0 ? 'skeleton-list-title-even' : 'skeleton-list-title-odd')} />
+              <span className={blockClass(i % 2 === 0 ? 'skeleton-list-sub-even' : 'skeleton-list-sub-odd')} />
             </div>
-            {showTrailing && (
-              <span
-                className={blockClass()}
-                style={{ height: '1.35rem', width: '5.5rem', flexShrink: 0 }}
-              />
-            )}
+            {showTrailing && <span className={blockClass('skeleton-list-trailing')} />}
           </div>
         ))}
       </div>
@@ -271,7 +255,7 @@ export function Skeleton({
         aria-busy="true"
         aria-label={label}
         className={`table-wrap ${className}`.trim()}
-        style={style}
+        style={Object.keys(style).length > 0 ? style : undefined}
       >
         <span className="sr-only">{label}</span>
         <table className="data-table" aria-hidden="true">
@@ -279,7 +263,7 @@ export function Skeleton({
             <tr>
               {items(columns).map((c) => (
                 <th key={c}>
-                  <span className={blockClass()} style={{ height: '0.72rem', width: '60%' }} />
+                  <span className={blockClass('skeleton-table-head-bar')} />
                 </th>
               ))}
             </tr>
@@ -299,28 +283,28 @@ export function Skeleton({
         role="status"
         aria-busy="true"
         aria-label={label}
-        className={`skeleton-stack ${className}`.trim()}
-        style={{ gap: '1.5rem', ...style }}
+        className={`skeleton-stack skeleton-section-stack ${className}`.trim()}
+        style={Object.keys(style).length > 0 ? style : undefined}
       >
         <span className="sr-only">{label}</span>
-        <div aria-hidden="true" style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-          <span className={blockClass()} style={{ height: '0.8rem', width: '9rem' }} />
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
-            <span className={blockClass()} style={{ height: '2.2rem', width: '18rem' }} />
-            <span className={blockClass()} style={{ height: '1.5rem', width: '7rem' }} />
+        <div aria-hidden="true" className="skeleton-detail-header">
+          <span className={blockClass('skeleton-detail-back')} />
+          <div className="skeleton-header-row">
+            <span className={blockClass('skeleton-detail-title')} />
+            <span className={blockClass('skeleton-detail-badge')} />
           </div>
         </div>
         <div className="grid-2" aria-hidden="true">
-          <div className="panel skeleton-stack" style={{ gap: '0.9rem' }}>
-            <span className={blockClass()} style={{ height: '1.25rem', width: '45%' }} />
-            <span className={blockClass()} style={{ height: '2.4rem', width: '100%' }} />
-            <span className={blockClass()} style={{ height: '2.4rem', width: '100%' }} />
-            <span className={blockClass()} style={{ height: '2.4rem', width: '100%' }} />
+          <div className="panel skeleton-stack skeleton-detail-panel">
+            <span className={blockClass('skeleton-detail-panel-title')} />
+            <span className={blockClass('skeleton-detail-field')} />
+            <span className={blockClass('skeleton-detail-field')} />
+            <span className={blockClass('skeleton-detail-field')} />
           </div>
-          <div className="panel skeleton-stack" style={{ gap: '0.9rem' }}>
-            <span className={blockClass()} style={{ height: '1.25rem', width: '45%' }} />
-            <span className={blockClass()} style={{ height: '11rem', width: '100%' }} />
-            <span className={blockClass()} style={{ height: '0.85rem', width: '72%' }} />
+          <div className="panel skeleton-stack skeleton-detail-panel">
+            <span className={blockClass('skeleton-detail-panel-title')} />
+            <span className={blockClass('skeleton-detail-media')} />
+            <span className={blockClass('skeleton-detail-caption')} />
           </div>
         </div>
         <Skeleton type="table" rows={4} columns={4} animation={animation} label={label} />
@@ -335,41 +319,38 @@ export function Skeleton({
         role="status"
         aria-busy="true"
         aria-label={label}
-        className={`skeleton-stack ${className}`.trim()}
-        style={{ gap: '1.5rem', ...style }}
+        className={`skeleton-stack skeleton-section-stack ${className}`.trim()}
+        style={Object.keys(style).length > 0 ? style : undefined}
       >
         <span className="sr-only">{label}</span>
-        <div
-          aria-hidden="true"
-          style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}
-        >
-          <div className="skeleton-stack" style={{ gap: '0.5rem' }}>
-            <span className={blockClass()} style={{ height: '0.75rem', width: '8rem' }} />
-            <span className={blockClass()} style={{ height: '2.25rem', width: '16rem' }} />
+        <div aria-hidden="true" className="skeleton-header-row">
+          <div className="skeleton-stack skeleton-dash-title-group">
+            <span className={blockClass('skeleton-dash-eyebrow')} />
+            <span className={blockClass('skeleton-dash-heading')} />
           </div>
-          <div style={{ display: 'flex', gap: '0.75rem' }}>
-            <span className={blockClass()} style={{ height: '2.4rem', width: '12rem' }} />
-            <span className={blockClass()} style={{ height: '2.4rem', width: '9rem' }} />
+          <div className="skeleton-dash-actions">
+            <span className={blockClass('skeleton-dash-action-lg')} />
+            <span className={blockClass('skeleton-dash-action-sm')} />
           </div>
         </div>
         <Skeleton type="stat" count={4} columns={4} animation={animation} label={label} />
         <div className="grid-2" aria-hidden="true">
           <div className="panel">
-            <span className={blockClass()} style={{ height: '1.3rem', width: '45%', marginBottom: '1.25rem' }} />
-            <span className={blockClass()} style={{ height: '240px', width: '100%' }} />
+            <span className={blockClass('skeleton-panel-title-sm')} />
+            <span className={blockClass('skeleton-chart-area')} />
           </div>
           <div className="panel">
-            <span className={blockClass()} style={{ height: '1.3rem', width: '45%', marginBottom: '1.25rem' }} />
-            <span className={blockClass()} style={{ height: '240px', width: '100%' }} />
+            <span className={blockClass('skeleton-panel-title-sm')} />
+            <span className={blockClass('skeleton-chart-area')} />
           </div>
         </div>
         <div className="grid-2" aria-hidden="true">
           <div className="panel">
-            <span className={blockClass()} style={{ height: '1.3rem', width: '50%', marginBottom: '1.25rem' }} />
+            <span className={blockClass('skeleton-panel-title-md')} />
             <Skeleton type="list" rows={4} animation={animation} label={label} />
           </div>
           <div className="panel">
-            <span className={blockClass()} style={{ height: '1.3rem', width: '50%', marginBottom: '1.25rem' }} />
+            <span className={blockClass('skeleton-panel-title-md')} />
             <Skeleton type="list" rows={4} animation={animation} label={label} />
           </div>
         </div>

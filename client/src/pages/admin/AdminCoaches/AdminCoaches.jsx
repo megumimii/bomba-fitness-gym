@@ -176,13 +176,13 @@ export function AdminCoaches() {
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
+    <div className="admin-coaches-page">
+      <div className="admin-coaches-header">
         <div>
           <span className="eyebrow">Public Roster</span>
           <h1 className="section-title">Coaches Management</h1>
         </div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.65rem' }}>
+        <div className="admin-coaches-header-actions">
           <LoadingButton
             type="button"
             className={`btn btn-sm ${hasOrderChanges ? 'btn-primary' : 'btn-secondary'}`}
@@ -205,7 +205,7 @@ export function AdminCoaches() {
         </div>
       )}
 
-      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem' }}>
+      <div className="admin-coaches-toolbar">
         <FilterChips
           options={[
             { value: 'ACTIVE', label: 'Active Coaches' },
@@ -215,7 +215,7 @@ export function AdminCoaches() {
           onChange={setIncludeArchived}
         />
         {!loading && coaches.length > 1 && (
-          <span className="font-mono" style={{ fontSize: '0.72rem', color: hasOrderChanges ? 'var(--gold-primary)' : 'var(--text-muted)' }}>
+          <span className={`font-mono admin-coaches-order-hint ${hasOrderChanges ? 'admin-coaches-order-hint-unsaved' : ''}`}>
             {hasOrderChanges ? 'UNSAVED ORDER CHANGES — CLICK SAVE ORDER TO APPLY' : 'DRAG AND DROP CARDS TO REORDER'}
           </span>
         )}
@@ -249,28 +249,28 @@ export function AdminCoaches() {
                 >
                   <div className="catalog-img-box">
                     {c.imageUrl ? (
-                      <img src={c.imageUrl} alt={c.fullName} style={{ objectPosition: 'center 20%' }} draggable={false} />
+                      <img src={c.imageUrl} alt={c.fullName} className="admin-coaches-photo" draggable={false} />
                     ) : (
                       <span className="font-mono">NO PHOTO</span>
                     )}
                   </div>
                   <div className="catalog-body">
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <div className="admin-coaches-card-meta">
                       <span className="coach-order-handle font-mono">
                         <GripVertical size={14} aria-hidden="true" />
                         ORDER #{displayPosition}
                       </span>
                       <StatusBadge status={c.isArchived ? 'ARCHIVED' : 'ACTIVE'} />
                     </div>
-                    <h3 className="font-display" style={{ fontSize: '1.5rem' }}>
+                    <h3 className="font-display admin-coaches-card-name">
                       {c.fullName}
                     </h3>
-                    <div className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
+                    <div className="font-mono admin-coaches-card-title">
                       {c.title}
                     </div>
-                    <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', flex: 1 }}>{c.bio}</p>
-                    <div style={{ display: 'flex', gap: '0.5rem', paddingTop: '0.5rem' }}>
-                      <button type="button" className="btn btn-secondary btn-sm" style={{ flex: 1 }} onClick={() => openModal(c)}>
+                    <p className="admin-coaches-card-bio">{c.bio}</p>
+                    <div className="admin-coaches-card-actions">
+                      <button type="button" className="btn btn-secondary btn-sm admin-coaches-edit-btn" onClick={() => openModal(c)}>
                         Edit
                       </button>
                       <LoadingButton
@@ -352,8 +352,7 @@ export function AdminCoaches() {
           />
           <LoadingButton
             type="submit"
-            className="btn btn-primary"
-            style={{ width: '100%' }}
+            className="btn btn-primary admin-coaches-submit-btn"
             loading={saving}
             loadingText="Saving..."
           >

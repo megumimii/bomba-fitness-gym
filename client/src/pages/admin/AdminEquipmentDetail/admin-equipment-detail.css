@@ -1,0 +1,50 @@
+/* Admin Equipment Detail */
+.admin-eq-detail-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.admin-eq-detail-back-link {
+  font-size: 0.8rem;
+  color: var(--gold-primary);
+}
+
+.admin-eq-detail-back-icon {
+  display: inline;
+  vertical-align: text-bottom;
+}
+
+.admin-eq-detail-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+.admin-eq-detail-meta {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+
+.admin-eq-detail-panel-title {
+  font-size: 1.45rem;
+}
+
+.admin-eq-detail-image {
+  max-height: 14rem;
+  object-fit: cover;
+  margin-bottom: 1rem;
+  border: 1px solid var(--border-structural);
+}
+
+.admin-eq-detail-description {
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+}
+
+.admin-eq-detail-latest-note {
+  font-size: 0.8rem;
+  color: var(--gold-primary);
+}

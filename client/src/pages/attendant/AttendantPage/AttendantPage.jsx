@@ -14,6 +14,7 @@ import { SearchBar } from '../../../components/ui/SearchBar/SearchBar.jsx';
 import { Skeleton } from '../../../components/ui/Skeleton/Skeleton.jsx';
 import { StatusBadge } from '../../../components/ui/StatusBadge/StatusBadge.jsx';
 import { formatTimeOnly } from '../../../utils/formatters.js';
+import './attendant-page.css';
 
 export function AttendantPage() {
   const { token, apiFetch } = useAuth();
@@ -220,15 +221,15 @@ export function AttendantPage() {
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
+    <div className="attendant-page">
+      <div className="attendant-header">
         <div>
           <span className="eyebrow">Floor Attendance Desk</span>
-          <h1 className="section-title" style={{ marginTop: '0.25rem' }}>
+          <h1 className="section-title attendant-title">
             Check-In & Check-Out Terminal
           </h1>
         </div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+        <div className="attendant-header-actions">
           <button
             type="button"
             className="btn btn-primary btn-sm"
@@ -262,8 +263,8 @@ export function AttendantPage() {
         {/* QR SCANNER & VERIFICATION */}
         <div className="panel">
           <div className="panel-header">
-            <h2 className="font-display" style={{ fontSize: '1.5rem' }}>
-              <QrCode size={18} style={{ display: 'inline', marginRight: '0.5rem', color: 'var(--gold-primary)' }} />
+            <h2 className="font-display attendant-panel-title">
+              <QrCode size={18} className="attendant-qr-icon" />
               QR Code Attendance
             </h2>
             {!cameraActive ? (
@@ -280,7 +281,7 @@ export function AttendantPage() {
           {cameraActive && (
             <div
               id="bomba-qr-reader"
-              style={{ marginBottom: '1rem', border: '1px solid var(--gold-muted)' }}
+              className="attendant-qr-reader"
             />
           )}
 
@@ -292,7 +293,7 @@ export function AttendantPage() {
           >
             <div className="form-group">
               <label className="form-label">Scan or Paste Member QR Code</label>
-              <div style={{ display: 'flex', gap: '0.5rem' }}>
+              <div className="attendant-qr-input-row">
                 <input
                   className="input font-mono"
                   value={qrInput}
@@ -314,40 +315,38 @@ export function AttendantPage() {
           {/* TWO-STEP CONFIRMATION CARD */}
           {preview && (
             <div
-              className="panel"
-              style={{
-                marginTop: '1rem',
-                borderColor: preview.canConfirm ? 'var(--gold-primary)' : 'var(--status-warning)',
-                backgroundColor: 'var(--bg-steel)'
-              }}
+              className={`panel attendant-preview-card ${
+                preview.canConfirm
+                  ? 'attendant-preview-card--ready'
+                  : 'attendant-preview-card--cooldown'
+              }`}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.6rem', gap: '0.5rem', flexWrap: 'wrap' }}>
+              <div className="attendant-preview-head">
                 <span className="eyebrow">Step 2: Confirm Transition ({preview.method})</span>
-                <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+                <div className="attendant-preview-badges">
                   <StatusBadge status={preview.membershipType || 'NON_MEMBER'} />
                   <StatusBadge status={preview.currentStatus} />
                 </div>
               </div>
 
-              <h3 className="font-display" style={{ fontSize: '1.8rem' }}>
+              <h3 className="font-display attendant-preview-name">
                 {preview.fullName}
               </h3>
-              <div className="font-mono" style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginBottom: '1rem' }}>
+              <div className="font-mono attendant-preview-meta">
                 @{preview.username} · Total Visits: {preview.totalVisits}
               </div>
 
               {!preview.canConfirm ? (
-                <div className="alert alert-warning" style={{ marginBottom: '0.75rem' }}>
+                <div className="alert alert-warning attendant-cooldown-alert">
                   Duplicate scan cooldown active: wait {preview.cooldownSecondsRemaining}s before
                   scanning this member again.
                 </div>
               ) : null}
 
-              <div style={{ display: 'flex', gap: '0.75rem' }}>
+              <div className="attendant-preview-actions">
                 <LoadingButton
                   type="button"
-                  className="btn btn-primary"
-                  style={{ flex: 1 }}
+                  className="btn btn-primary attendant-confirm-btn"
                   disabled={!preview.canConfirm}
                   loading={confirming}
                   loadingText="Processing..."
@@ -372,7 +371,7 @@ export function AttendantPage() {
         {/* MANUAL SEARCH */}
         <div className="panel">
           <div className="panel-header">
-            <h2 className="font-display" style={{ fontSize: '1.5rem' }}>
+            <h2 className="font-display attendant-panel-title">
               Manual Member Lookup
             </h2>
           </div>
@@ -383,13 +382,13 @@ export function AttendantPage() {
             placeholder="Search member name or @username..."
           />
 
-          <div className="table-wrap" style={{ marginTop: '1rem' }}>
+          <div className="table-wrap attendant-lookup-table">
             <table className="data-table">
               <thead>
                 <tr>
                   <th>Member</th>
                   <th>Status</th>
-                  <th style={{ textAlign: 'right' }}>Action</th>
+                  <th className="attendant-action-col">Action</th>
                 </tr>
               </thead>
               <tbody>
@@ -401,15 +400,15 @@ export function AttendantPage() {
                   clientsPagination.pageItems.map((c) => (
                     <tr key={c.uid}>
                       <td>
-                        <div style={{ fontWeight: 600 }}>{c.fullName}</div>
-                        <div className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                        <div className="attendant-member-name">{c.fullName}</div>
+                        <div className="font-mono attendant-member-handle">
                           @{c.username}
                         </div>
                       </td>
                       <td>
                         <StatusBadge status={c.attendanceStatus} />
                       </td>
-                      <td style={{ textAlign: 'right' }}>
+                      <td className="attendant-action-col">
                         <LoadingButton
                           type="button"
                           className="btn btn-secondary btn-sm"
@@ -442,8 +441,8 @@ export function AttendantPage() {
 
       {/* CURRENTLY INSIDE ROSTER */}
       <div className="panel">
-        <div className="panel-header" style={{ flexWrap: 'wrap' }}>
-          <h2 className="font-display" style={{ fontSize: '1.5rem' }}>
+        <div className="panel-header attendant-active-header">
+          <h2 className="font-display attendant-panel-title">
             Currently Training Inside ({filteredActiveSessions.length}
             {activePassFilter !== 'ALL' ? ` of ${activeSessions.length}` : ''})
           </h2>
@@ -465,7 +464,7 @@ export function AttendantPage() {
                 <th>Pass Type</th>
                 <th>Check-In Time</th>
                 <th>Method</th>
-                <th style={{ textAlign: 'right' }}>Quick Check-Out</th>
+                <th className="attendant-action-col">Quick Check-Out</th>
               </tr>
             </thead>
             <tbody>
@@ -482,8 +481,8 @@ export function AttendantPage() {
                 activePagination.pageItems.map((sess) => (
                   <tr key={sess.id}>
                     <td>
-                      <div style={{ fontWeight: 600 }}>{sess.clientName}</div>
-                      <div className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                      <div className="attendant-member-name">{sess.clientName}</div>
+                      <div className="font-mono attendant-member-handle">
                         @{sess.clientUsername}
                       </div>
                     </td>
@@ -492,7 +491,7 @@ export function AttendantPage() {
                     </td>
                     <td className="font-mono">{formatTimeOnly(sess.checkInAt)}</td>
                     <td className="font-mono">{sess.checkInMethod}</td>
-                    <td style={{ textAlign: 'right' }}>
+                    <td className="attendant-action-col">
                       <LoadingButton
                         type="button"
                         className="btn btn-secondary btn-sm"
@@ -531,22 +530,12 @@ export function AttendantPage() {
             <div className="alert alert-success">
               Account created for <strong>{walkInResult.client.fullName}</strong>.
             </div>
-            <div
-              className="panel"
-              style={{
-                borderColor: 'var(--gold-primary)',
-                backgroundColor: 'var(--bg-steel)',
-                marginBottom: '1rem'
-              }}
-            >
+            <div className="panel attendant-password-panel">
               <div className="eyebrow">Temporary Initial Password (Shown Once)</div>
-              <div
-                className="font-mono"
-                style={{ fontSize: '1.5rem', fontWeight: 700, color: 'var(--gold-bright)', marginBlock: '0.5rem' }}
-              >
+              <div className="font-mono attendant-temp-password">
                 {walkInResult.temporaryPassword}
               </div>
-              <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
+              <p className="attendant-walkin-notice">
                 {walkInResult.notice}
               </p>
             </div>
@@ -557,7 +546,7 @@ export function AttendantPage() {
         ) : (
           <form onSubmit={handleCreateWalkIn}>
             {walkInError && <div className="alert alert-error">{walkInError}</div>}
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', marginBottom: '1rem' }}>
+            <p className="attendant-walkin-intro">
               Use this when a walk-in member has no mobile data. An initial password will be
               generated once, and they will be forced to change it on first login.
             </p>
@@ -611,8 +600,7 @@ export function AttendantPage() {
             </div>
             <LoadingButton
               type="submit"
-              className="btn btn-primary"
-              style={{ width: '100%' }}
+              className="btn btn-primary attendant-submit-btn"
               loading={creatingWalkIn}
               loadingText="Creating..."
             >

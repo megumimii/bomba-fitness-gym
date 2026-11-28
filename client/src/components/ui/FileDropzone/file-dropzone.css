@@ -49,6 +49,11 @@
   color: var(--text-muted);
 }
 
+.alert.dropzone-error {
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+}
+
 .upload-preview-stack {
   display: flex;
   flex-direction: column;

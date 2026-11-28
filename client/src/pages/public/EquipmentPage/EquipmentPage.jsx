@@ -8,6 +8,7 @@ import { Skeleton } from '../../../components/ui/Skeleton/Skeleton.jsx';
 import { StatusBadge } from '../../../components/ui/StatusBadge/StatusBadge.jsx';
 import { useDebounce } from '../../../hooks/useDebounce.js';
 import { usePagination } from '../../../hooks/usePagination.js';
+import './equipment-page.css';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
 
@@ -33,7 +34,7 @@ export function EquipmentPage() {
   const pagination = usePagination(equipment, 9, `${debouncedSearch}|${category}`);
 
   return (
-    <section className="section-block" style={{ borderBottom: 'none' }}>
+    <section className="section-block equipment-page-section">
       <div className="container">
         <div className="section-header-row">
           <div>
@@ -76,20 +77,20 @@ export function EquipmentPage() {
                     )}
                   </div>
                   <div className="catalog-body">
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
-                      <span className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
+                    <div className="equipment-page-card-meta">
+                      <span className="font-mono equipment-page-category">
                         {item.category}
                       </span>
                       <StatusBadge status={item.status} />
                     </div>
-                    <h2 className="font-display" style={{ fontSize: '1.5rem' }}>
+                    <h2 className="font-display equipment-page-card-title">
                       {item.name}
                     </h2>
-                    <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
+                    <p className="equipment-page-card-desc">
                       {item.description}
                     </p>
                     {item.status === 'UNDER_MAINTENANCE' && item.notes && (
-                      <div className="alert alert-warning" style={{ marginTop: 'auto', marginBottom: 0, fontSize: '0.8rem' }}>
+                      <div className="alert alert-warning equipment-page-maintenance-alert">
                         Maintenance Notice: {item.notes}
                       </div>
                     )}

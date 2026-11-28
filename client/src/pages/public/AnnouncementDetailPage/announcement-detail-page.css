@@ -316,6 +316,43 @@
   text-transform: uppercase;
 }
 
+.section-block.ann-detail-section {
+  border-bottom: none;
+}
+
+.ann-detail-back {
+  margin-bottom: 1.5rem;
+}
+
+.ann-detail-fallback-logo {
+  width: 4.5rem;
+  height: 4.5rem;
+  object-fit: contain;
+  opacity: 0.7;
+}
+
+.ann-detail-source-name {
+  font-size: 0.76rem;
+  color: var(--text-primary);
+}
+
+.ann-detail-source-date {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.ann-detail-event-info {
+  color: var(--gold-primary);
+}
+
+.ann-detail-recent-heading {
+  font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+}
+
+.ann-detail-recent-category {
+  color: var(--gold-primary);
+}
+
 @media (max-width: 68rem) {
   .announcement-detail-grid {
     grid-template-columns: 1fr;

@@ -101,6 +101,35 @@
   flex: 1;
 }
 
+.staff-brand-name {
+  font-size: 1.2rem;
+}
+
+.staff-user-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.staff-user-role {
+  font-size: 0.7rem;
+  color: var(--gold-primary);
+  margin-bottom: 0.75rem;
+}
+
+.staff-footer-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.staff-public-link {
+  flex: 1;
+}
+
+.staff-topbar-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
 @media (max-width: 68rem) {
   .staff-shell {
     grid-template-columns: 1fr;

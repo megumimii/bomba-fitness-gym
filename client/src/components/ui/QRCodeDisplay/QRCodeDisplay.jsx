@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { Download } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
+import './qr-code-display.css';
 
 export function QRCodeDisplay({
   value,
@@ -86,26 +87,11 @@ export function QRCodeDisplay({
   };
 
   return (
-    <div style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center', gap: '0.85rem' }}>
-      <div
-        ref={wrapRef}
-        style={{
-          display: 'inline-flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          gap: '0.75rem',
-          padding: '1.25rem',
-          backgroundColor: '#FFFFFF',
-          color: '#0A0A0A',
-          border: '2px solid #D4AF37'
-        }}
-      >
+    <div className="qr-code-container">
+      <div ref={wrapRef} className="qr-code-frame">
         <QRCodeSVG value={value} size={size} level="M" includeMargin={false} />
         {caption && (
-          <span
-            className="font-mono"
-            style={{ fontSize: '0.72rem', fontWeight: 600, letterSpacing: '0.06em' }}
-          >
+          <span className="font-mono qr-code-caption">
             {caption}
           </span>
         )}

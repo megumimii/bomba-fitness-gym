@@ -1,0 +1,46 @@
+.admin-staff-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.admin-staff-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.data-table th.admin-staff-col-right,
+.data-table td.admin-staff-col-right {
+  text-align: right;
+}
+
+.admin-staff-name {
+  font-weight: 600;
+}
+
+.admin-staff-username {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.panel.admin-staff-temp-panel {
+  border-color: var(--gold-primary);
+  margin-bottom: 1rem;
+}
+
+.admin-staff-temp-password {
+  font-size: 1.4rem;
+  color: var(--gold-bright);
+  margin-block: 0.4rem;
+}
+
+.admin-staff-temp-notice {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.btn.admin-staff-submit-btn {
+  width: 100%;
+}

@@ -1,10 +1,19 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { ArrowLeft, Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../../../context/AuthContext.jsx';
 import { LoadingButton } from '../../../components/ui/LoadingButton/LoadingButton.jsx';
+import { GYM_INFO } from '../../../utils/formatters.js';
+import './login-page.css';
+
+const QUICK_ACCOUNTS = [
+  { role: 'Admin', email: 'admin@bombafitnessgym.com', pass: 'Admin@Bomba2026!' },
+  { role: 'Attendant', email: 'desk@bombafitnessgym.com', pass: 'Attendant@Bomba2026!' },
+  { role: 'Client', email: 'juan@example.com', pass: 'Client@Bomba2026!' }
+];
 
 export function LoginPage() {
-  const { login, isFirebaseMode } = useAuth();
+  const { login } = useAuth();
   const navigate = useNavigate();
 
   const [identifier, setIdentifier] = useState('');
@@ -42,21 +51,48 @@ export function LoginPage() {
   };
 
   return (
-    <section className="section-block" style={{ borderBottom: 'none' }}>
-      <div className="container" style={{ maxWidth: '32rem' }}>
-        <div className="panel" style={{ borderColor: 'var(--gold-muted)' }}>
-          <span className="eyebrow">Bomba Fitness Access</span>
-          <h1 className="section-title" style={{ marginTop: '0.35rem', marginBottom: '0.75rem' }}>
-            Member & Staff Login
-          </h1>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '1.5rem' }}>
-            Sign in with your Bomba Fitness Gym account. First-time walk-in members using a
-            temporary password will be prompted to set a personal password immediately.
+    <section className="login-split">
+      {/* Left 50%: Full-Bleed Photographic Plane */}
+      <div className="login-visual">
+        <img
+          src="/assets/bomba-login.jpg"
+          alt="Black hex dumbbells resting on the rubber training floor at Bomba Fitness Gym"
+          className="login-visual-img"
+        />
+        <div className="login-visual-scrim" aria-hidden="true" />
+        <div className="login-visual-caption">
+          <div className="login-visual-rule" aria-hidden="true" />
+          <p className="login-visual-brand font-display">{GYM_INFO.name}</p>
+          <p className="login-visual-meta font-mono">
+            {GYM_INFO.location} · {GYM_INFO.hours}
           </p>
+        </div>
+      </div>
 
-          {error && <div className="alert alert-error">{error}</div>}
+      {/* Right 50%: Clean Form Plane */}
+      <div className="login-form-pane">
+        <div className="login-form-inner">
+          <Link to="/" className="login-back-link font-mono">
+            <ArrowLeft size={14} aria-hidden="true" />
+            <span>Back to Home</span>
+          </Link>
 
-          <form onSubmit={handleSubmit}>
+          <header className="login-header">
+            <span className="eyebrow">Account Access</span>
+            <h1 className="section-title login-title">Member &amp; Staff Login</h1>
+            <p className="login-lead">
+              Sign in with your email or username. First-time walk-in accounts using a temporary
+              password will be prompted to set a personal password.
+            </p>
+          </header>
+
+          {error && (
+            <div className="alert alert-error login-alert" role="alert">
+              {error}
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="login-form">
             <div className="form-group">
               <label className="form-label" htmlFor="login-identifier">
                 Email Address or Username
@@ -65,50 +101,44 @@ export function LoginPage() {
                 id="login-identifier"
                 className="input"
                 type="text"
+                autoComplete="username"
                 required
                 value={identifier}
                 onChange={(e) => setIdentifier(e.target.value)}
-                placeholder="e.g. admin@bombafitnessgym.com or bomba_admin"
+                placeholder="admin@bombafitnessgym.com or bomba_admin"
               />
             </div>
 
             <div className="form-group">
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.35rem' }}>
-                <label className="form-label" htmlFor="login-password" style={{ margin: 0 }}>
+              <div className="login-password-row">
+                <label className="form-label login-password-label" htmlFor="login-password">
                   Password
                 </label>
                 <button
                   type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  style={{
-                    background: 'none',
-                    border: 'none',
-                    color: 'var(--gold-primary)',
-                    fontSize: '0.78rem',
-                    cursor: 'pointer',
-                    padding: 0,
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.05em'
-                  }}
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  className="login-toggle-btn font-mono"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
-                  {showPassword ? 'Hide' : 'Show'}
+                  {showPassword ? <EyeOff size={14} aria-hidden="true" /> : <Eye size={14} aria-hidden="true" />}
+                  <span>{showPassword ? 'Hide' : 'Show'}</span>
                 </button>
               </div>
               <input
                 id="login-password"
                 className="input"
                 type={showPassword ? 'text' : 'password'}
+                autoComplete="current-password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter password (e.g. Admin@Bomba2026!)"
+                placeholder="Enter your password"
               />
             </div>
 
             <LoadingButton
               type="submit"
-              className="btn btn-primary"
-              style={{ width: '100%', marginTop: '0.5rem' }}
+              className="btn btn-primary login-submit-btn"
               loading={submitting}
               loadingText="Signing In..."
             >
@@ -116,57 +146,27 @@ export function LoginPage() {
             </LoadingButton>
           </form>
 
-          {/* Quick Credential Quick-Fill Helper */}
-          <div
-            className="panel"
-            style={{
-              marginTop: '1.5rem',
-              padding: '1rem',
-              background: '#0d0d0d',
-              border: '1px dashed var(--gold-muted)',
-              fontSize: '0.82rem'
-            }}
-          >
-            <div style={{ color: 'var(--gold-primary)', fontWeight: 700, marginBottom: '0.5rem', letterSpacing: '0.05em' }}>
-              QUICK LOGIN ACCOUNTS (CLICK TO AUTO-FILL)
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-              <button
-                type="button"
-                onClick={() => fillQuick('admin@bombafitnessgym.com', 'Admin@Bomba2026!')}
-                className="btn btn-secondary"
-                style={{ justifyContent: 'space-between', padding: '0.45rem 0.75rem', fontSize: '0.78rem' }}
-              >
-                <span><strong>Admin:</strong> admin@bombafitnessgym.com</span>
-                <span className="badge badge-gold" style={{ fontSize: '0.7rem' }}>Fill Admin</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => fillQuick('desk@bombafitnessgym.com', 'Attendant@Bomba2026!')}
-                className="btn btn-secondary"
-                style={{ justifyContent: 'space-between', padding: '0.45rem 0.75rem', fontSize: '0.78rem' }}
-              >
-                <span><strong>Attendant:</strong> desk@bombafitnessgym.com</span>
-                <span className="badge badge-gold" style={{ fontSize: '0.7rem' }}>Fill Attendant</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => fillQuick('juan@example.com', 'Client@Bomba2026!')}
-                className="btn btn-secondary"
-                style={{ justifyContent: 'space-between', padding: '0.45rem 0.75rem', fontSize: '0.78rem' }}
-              >
-                <span><strong>Client:</strong> juan@example.com</span>
-                <span className="badge badge-gold" style={{ fontSize: '0.7rem' }}>Fill Client</span>
-              </button>
+          {/* Quick-Fill Accounts */}
+          <div className="login-quick-section">
+            <div className="login-quick-heading font-mono">Quick Fill Accounts</div>
+            <div className="login-quick-list">
+              {QUICK_ACCOUNTS.map((acct) => (
+                <button
+                  key={acct.role}
+                  type="button"
+                  onClick={() => fillQuick(acct.email, acct.pass)}
+                  className="login-quick-row"
+                >
+                  <span className="login-quick-role font-mono">{acct.role}</span>
+                  <span className="login-quick-email">{acct.email}</span>
+                </button>
+              ))}
             </div>
           </div>
 
-          <div style={{ marginTop: '1.25rem', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
-            New customer? Ask our front desk for a registration QR code.{' '}
-            <Link to="/" style={{ color: 'var(--gold-primary)' }}>
-              Back to Home
-            </Link>
-          </div>
+          <p className="login-footer">
+            New to Bomba Fitness Gym? Ask the front desk for a walk-in registration QR code.
+          </p>
         </div>
       </div>
     </section>

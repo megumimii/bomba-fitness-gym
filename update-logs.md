@@ -1,5 +1,42 @@
 # Bomba Fitness Gym — Update Logs
 
+## 2026-11-27 — Stiff Barbell Shaft in Why Train Showcase
+- **Removed Barbell Whip/Bend ([buildWhyBombaScenes.js](file:///c:/Users/Isaac/Downloads/BombaFitnessGym/client/src/components/sections/WhyBombaShowcase/buildWhyBombaScenes.js), [WhyBombaShowcase.jsx](file:///c:/Users/Isaac/Downloads/BombaFitnessGym/client/src/components/sections/WhyBombaShowcase/WhyBombaShowcase.jsx))**:
+  - Replaced the 44-segment vertex-deforming barbell shaft and `s1Whip` flex animation in Scene 01 with a rigid `CylinderGeometry(0.072, 0.072, 6.7, 24, 1)` shaft so the Olympic barbell stays stiff on impact.
+
+## 2026-11-27 — Three.js + GSAP ScrollTrigger 4-Scene Showcase ("Why Train At Bomba Fitness")
+- **Modular 3D WebGL & GSAP Scroll Showcase ([WhyBombaShowcase.jsx](file:///c:/Users/Isaac/Downloads/BombaFitnessGym/client/src/components/sections/WhyBombaShowcase/WhyBombaShowcase.jsx), [buildWhyBombaScenes.js](file:///c:/Users/Isaac/Downloads/BombaFitnessGym/client/src/components/sections/WhyBombaShowcase/buildWhyBombaScenes.js), [why-bomba-showcase.css](file:///c:/Users/Isaac/Downloads/BombaFitnessGym/client/src/components/sections/WhyBombaShowcase/why-bomba-showcase.css), [HomePage.jsx](file:///c:/Users/Isaac/Downloads/BombaFitnessGym/client/src/pages/public/HomePage/HomePage.jsx))**:
+  - Installed `three` and `gsap` in `client/` and replaced `#why-bomba` with a `520vh` sticky full-viewport (`100% × 100dvh`) 4-scene scrubbed storyboard:
+    1. **01 — Serious Iron & Maintained Racks**: Wide-angle Olympic barbell with a single continuous 44-segment vertex-deforming steel shaft (co-planar with sleeves so bar whip bends seamlessly without stair-step breaks) drops from above with floor shockwaves and 36 procedural chalk/smoke sprites billowing from left and right crash points.
+    2. **02 — Zero-Ego Local Floor Culture**: Deep-dish 45LB (`STANDARD / BARBELL · 45 LB. / 20.4 KG.`) cast-iron Olympic plate (`plateR = 1.50`, `plateFloorY = -3.20` raised slightly off the bottom edge while clearing upper-stage copy) rolls in from left to right with no-slip rotation and a 34-sprite billowing floor smoke wake.
+    3. **03 — Live Floor Transparency**: 3D architectural gym-floor diorama unfolds as a Championship Gold laser sweeps across miniature racks/benches/cables, synced with live `currentOccupancy`, before collapsing cleanly.
+    4. **04 — Straightforward ₱80 Day Pass**: Brushed-iron 3D `₱80` day-pass monolith with instanced 3D QR cubes rises while a vertical gold scanner sweeps across the QR matrix.
+  - Added a `48px` light-gray architectural CSS grid background across the entire `#why-bomba` stage (and reduced-motion fallback), `IntersectionObserver` render-loop pausing when off-screen, full WebGL disposal on unmount, and aspect-aware camera distance scaling.
+- **Sticky Compatibility Fix ([index.css](file:///c:/Users/Isaac/Downloads/BombaFitnessGym/client/src/styles/index.css))**:
+  - Changed `body` `overflow-x: hidden` to `overflow-x: clip` so `position: sticky` functions reliably without creating a nested scroll container.
+
+## 2026-11-27 — 50/50 Split Login Page Redesign & Scrollbar Gutter Fix
+- **50/50 Split Login Page ([LoginPage.jsx](file:///c:/Users/Isaac/Downloads/BombaFitnessGym/client/src/pages/auth/LoginPage/LoginPage.jsx), [login-page.css](file:///c:/Users/Isaac/Downloads/BombaFitnessGym/client/src/pages/auth/LoginPage/login-page.css))**:
+  - Redesigned `/login` into a full-bleed 50/50 architectural split layout with the monochrome hex-dumbbell photograph (`client/public/assets/bomba-login.jpg`) and restrained brand/hours caption on the left plane, and an unboxed, accessible sign-in form with hairline quick-fill rows on the right plane (zero inline styles, zero decorative badges or fabricated stats).
+- **Peak Check-In Hour Stat Card & Scrollbar Gutter ([AdminReports.jsx](file:///c:/Users/Isaac/Downloads/BombaFitnessGym/client/src/pages/admin/AdminReports/AdminReports.jsx), [admin-reports.css](file:///c:/Users/Isaac/Downloads/BombaFitnessGym/client/src/pages/admin/AdminReports/admin-reports.css), [index.css](file:///c:/Users/Isaac/Downloads/BombaFitnessGym/client/src/styles/index.css))**:
+  - Updated **Peak Check-In Hour** in EOD Reports to use standard `.stat-value` typography/color.
+  - Added `scrollbar-gutter: stable;` on `html` to prevent horizontal layout shift when the vertical scrollbar toggles.
+
+## 2026-11-26 — Separated JSX Inline Styles into Colocated CSS Files
+- **JSX-to-CSS Extraction (30 JSX files across components, layouts, and pages)**:
+  - Extracted all static and conditional inline `style={...}` declarations out of 30 JSX files into their respective colocated kebab-case stylesheets with file-scoped class prefixes (zero global class collisions).
+  - Created 20 new colocated CSS files: `protected-route.css`, `qr-code-display.css`, `pricing-page.css`, `equipment-page.css`, `products-page.css`, `announcements-page.css`, `login-page.css`, `register-qr-page.css`, `force-change-password-page.css`, `admin-dashboard.css`, `admin-reports.css`, `admin-clients.css`, `admin-client-detail.css`, `admin-staff.css`, `admin-logs.css`, `admin-equipment.css`, `admin-equipment-detail.css`, `admin-inventory-detail.css`, `admin-announcements.css`, and `attendant-page.css`.
+  - Updated 10 existing colocated CSS files: `dashboard-charts.css`, `file-dropzone.css`, `skeleton.css`, `public-layout.css`, `staff-layout.css`, `home-page.css`, `announcement-detail-page.css`, `admin-coaches.css`, `admin-inventory.css`, and `client-portal-page.css`.
+  - Preserved only dynamic prop-driven inline styles (`--drawer-width` in [Modal.jsx](file:///c:/Users/Isaac/Downloads/BombaFitnessGym/client/src/components/ui/Modal/Modal.jsx) and caller override props in [Skeleton.jsx](file:///c:/Users/Isaac/Downloads/BombaFitnessGym/client/src/components/ui/Skeleton/Skeleton.jsx)) plus the standalone print-HTML popup string in [AdminReports.jsx](file:///c:/Users/Isaac/Downloads/BombaFitnessGym/client/src/pages/admin/AdminReports/AdminReports.jsx).
+- **Verification**:
+  - Audited all `client/src/**/*.jsx` files confirming zero remaining static inline styles and verified Vite production build (`npm --prefix client run build`) succeeded cleanly.
+
+## 2026-11-26 — Admin Inventory Card Listing with Inline Stock Stepper
+- **Inventory Card Grid & Inline Stock Spinner ([AdminInventory.jsx](file:///c:/Users/Isaac/Downloads/BombaFitnessGym/client/src/pages/admin/AdminInventory/AdminInventory.jsx), [admin-inventory.css](file:///c:/Users/Isaac/Downloads/BombaFitnessGym/client/src/pages/admin/AdminInventory/admin-inventory.css))**:
+  - Replaced the Admin Inventory table view with a responsive 3-column `.grid-3` card listing matching the Industrial Iron & Championship Gold design system.
+  - Each card displays the product image (or fallback icon), category, status badge, product title link, PHP price, an inline **Current Stock** spinner (`+` / numeric spinbutton / `-`) with a dirty-aware **Save** `LoadingButton` (`POST /api/inventory/:id/stock` using `ADJUSTMENT` so counter `SALE` revenue metrics stay accurate), a **Log Sale / Move** trigger for reasoned stock movements, and the 3 quick action buttons (**History**, **Edit**, **Archive**) underneath.
+  - Preserved search debouncing, category `FilterChips`, **Low Stock Only** filtering, `Skeleton` card loaders, `EmptyState`, and `Pagination` (9 cards per page).
+
 ## 2026-11-26 — Comprehensive Project Documentation (`README.md`)
 - **Elaborate Project README ([README.md](file:///c:/Users/Isaac/Downloads/BombaFitnessGym/README.md))**:
   - Created a decorated, structured `README.md` documenting the current state of the Bomba Fitness Gym platform, including the Industrial Iron & Championship Gold design identity, Mermaid system architecture diagram, tech stack, role-based feature breakdown (Public, Client Portal, Attendant Terminal, Admin Command Center), reusable UI component library, security/RBAC model, directory structure, API route overview, and setup/verification instructions.

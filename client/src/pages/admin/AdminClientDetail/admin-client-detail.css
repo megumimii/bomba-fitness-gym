@@ -1,0 +1,51 @@
+.admin-client-detail-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.admin-client-detail-back-link {
+  font-size: 0.8rem;
+  color: var(--gold-primary);
+}
+
+.admin-client-detail-back-icon {
+  display: inline;
+  vertical-align: text-bottom;
+}
+
+.admin-client-detail-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.5rem;
+  gap: 1rem;
+}
+
+.admin-client-detail-badges {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.admin-client-detail-panel-title {
+  font-size: 1.45rem;
+}
+
+.admin-client-detail-meta {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.panel.admin-client-detail-qr-panel {
+  text-align: center;
+}
+
+.admin-client-detail-qr-payload {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 0.75rem;
+  word-break: break-all;
+}

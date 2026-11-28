@@ -10,6 +10,7 @@ import { Pagination } from '../../../components/ui/Pagination/Pagination.jsx';
 import { Skeleton } from '../../../components/ui/Skeleton/Skeleton.jsx';
 import { StatusBadge } from '../../../components/ui/StatusBadge/StatusBadge.jsx';
 import { formatDateTime } from '../../../utils/formatters.js';
+import './admin-announcements.css';
 
 const MAX_MEDIA_FILES = 8;
 const ALLOWED_MEDIA_TYPES = [
@@ -162,8 +163,8 @@ export function AdminAnnouncements() {
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
+    <div className="admin-ann-page">
+      <div className="admin-ann-header">
         <div>
           <span className="eyebrow">Public Bulletins</span>
           <h1 className="section-title">Announcements & Events</h1>
@@ -188,7 +189,7 @@ export function AdminAnnouncements() {
                 <th>Category</th>
                 <th>Status</th>
                 <th>Published</th>
-                <th style={{ textAlign: 'right' }}>Actions</th>
+                <th className="admin-ann-actions-col">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -200,10 +201,10 @@ export function AdminAnnouncements() {
                 pagination.pageItems.map((ann) => (
                   <tr key={ann.id}>
                     <td>
-                      <div style={{ fontWeight: 600 }}>{ann.title}</div>
-                      <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>{ann.summary}</div>
+                      <div className="admin-ann-title">{ann.title}</div>
+                      <div className="admin-ann-summary">{ann.summary}</div>
                     </td>
-                    <td className="font-mono" style={{ fontSize: '0.78rem' }}>
+                    <td className="font-mono admin-ann-meta-cell">
                       {ann.category}
                     </td>
                     <td>
@@ -213,11 +214,11 @@ export function AdminAnnouncements() {
                         <StatusBadge status={ann.isPublished ? 'PUBLISHED' : 'DRAFT'} />
                       )}
                     </td>
-                    <td className="font-mono" style={{ fontSize: '0.78rem' }}>
+                    <td className="font-mono admin-ann-meta-cell">
                       {formatDateTime(ann.publishedAt || ann.createdAt)}
                     </td>
-                    <td style={{ textAlign: 'right' }}>
-                      <div style={{ display: 'inline-flex', gap: '0.45rem' }}>
+                    <td className="admin-ann-actions-col">
+                      <div className="admin-ann-row-actions">
                         <LoadingButton
                           type="button"
                           className="btn btn-secondary btn-sm"
@@ -325,7 +326,7 @@ export function AdminAnnouncements() {
             />
           </div>
           <div className="form-group">
-            <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
+            <label className="admin-ann-checkbox-label">
               <input
                 type="checkbox"
                 checked={form.isPublished}
@@ -350,8 +351,7 @@ export function AdminAnnouncements() {
           />
           <LoadingButton
             type="submit"
-            className="btn btn-primary"
-            style={{ width: '100%' }}
+            className="btn btn-primary admin-ann-submit-btn"
             loading={saving}
             loadingText="Saving..."
           >

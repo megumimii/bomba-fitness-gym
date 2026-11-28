@@ -1,0 +1,249 @@
+/* Login Page — 50/50 Architectural Split */
+.login-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - 7.9rem);
+  width: 100%;
+  background-color: var(--bg-obsidian);
+}
+
+/* Left 50%: Photographic Plane */
+.login-visual {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-charcoal);
+  border-right: 1px solid var(--border-structural);
+  min-height: 100%;
+}
+
+.login-visual-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.login-visual-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(10, 10, 10, 0.92) 0%,
+    rgba(10, 10, 10, 0.38) 42%,
+    rgba(10, 10, 10, 0.18) 100%
+  );
+}
+
+.login-visual-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: clamp(2rem, 4vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.login-visual-rule {
+  width: 2.5rem;
+  height: 2px;
+  background-color: var(--gold-primary);
+}
+
+.login-visual-brand {
+  font-size: clamp(2.15rem, 3.4vw, 3rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: 0.04em;
+  line-height: 0.95;
+}
+
+.login-visual-meta {
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* Right 50%: Clean Form Plane */
+.login-form-pane {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2.25rem, 5vw, 4.5rem) clamp(1.5rem, 4vw, 3.5rem);
+  background-color: var(--bg-obsidian);
+}
+
+.login-form-inner {
+  width: 100%;
+  max-width: 27.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  align-self: flex-start;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+  transition: color var(--transition-fast);
+}
+
+.login-back-link:hover {
+  color: var(--gold-primary);
+}
+
+.login-header {
+  margin-bottom: 1.75rem;
+}
+
+.login-title {
+  margin-top: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.login-lead {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.alert.login-alert {
+  margin-bottom: 1.25rem;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.login-password-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.form-label.login-password-label {
+  margin: 0;
+}
+
+.login-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0;
+  transition: color var(--transition-fast);
+}
+
+.login-toggle-btn:hover {
+  color: var(--gold-primary);
+}
+
+.btn.login-submit-btn {
+  width: 100%;
+  margin-top: 0.5rem;
+  min-height: 3rem;
+}
+
+/* Quick-Fill Accounts — Understated Hairline List */
+.login-quick-section {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-structural);
+}
+
+.login-quick-heading {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.login-quick-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-structural);
+}
+
+.login-quick-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.85rem;
+  background-color: var(--bg-charcoal);
+  border: none;
+  border-bottom: 1px solid var(--border-structural);
+  text-align: left;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.login-quick-row:last-child {
+  border-bottom: none;
+}
+
+.login-quick-row:hover {
+  background-color: var(--bg-steel);
+}
+
+.login-quick-role {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+}
+
+.login-quick-email {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.login-quick-row:hover .login-quick-email {
+  color: var(--text-primary);
+}
+
+.login-footer {
+  margin-top: 1.5rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+@media (max-width: 56rem) {
+  .login-split {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .login-visual {
+    min-height: 15.5rem;
+    border-right: none;
+    border-bottom: 1px solid var(--border-structural);
+  }
+
+  .login-back-link {
+    margin-bottom: 1.5rem;
+  }
+}

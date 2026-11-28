@@ -10,6 +10,7 @@ import { Skeleton } from '../../../components/ui/Skeleton/Skeleton.jsx';
 import { StatusBadge } from '../../../components/ui/StatusBadge/StatusBadge.jsx';
 import { DashboardCharts } from '../../../components/ui/DashboardCharts/DashboardCharts.jsx';
 import { formatDateTime } from '../../../utils/formatters.js';
+import './admin-dashboard.css';
 
 export function AdminDashboard() {
   const { token, apiFetch } = useAuth();
@@ -65,15 +66,15 @@ export function AdminDashboard() {
     : '';
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
+    <div className="admin-dash-page">
+      <div className="admin-dash-header">
         <div>
           <span className="eyebrow">Operations Command</span>
-          <h1 className="section-title" style={{ marginTop: '0.2rem' }}>
+          <h1 className="section-title admin-dash-title">
             Admin Dashboard
           </h1>
         </div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+        <div className="admin-dash-actions">
           <LoadingButton
             type="button"
             className="btn btn-primary btn-sm"
@@ -91,12 +92,12 @@ export function AdminDashboard() {
 
       {/* ATTENDANCE KPI STRIP */}
       <div className="grid-4">
-        <div className="stat-card" style={{ borderColor: 'var(--gold-muted)' }}>
+        <div className="stat-card admin-dash-stat-featured">
           <div className="eyebrow">Current Occupancy</div>
-          <div className="stat-value" style={{ color: 'var(--gold-primary)' }}>
+          <div className="stat-value admin-dash-stat-gold">
             {currentOccupancy}
           </div>
-          <div className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: '0.35rem' }}>
+          <div className="font-mono admin-dash-stat-meta">
             Peak Today: {summary.attendance.peakOccupancyToday}
           </div>
         </div>
@@ -104,11 +105,11 @@ export function AdminDashboard() {
           <div className="eyebrow">Today Check-Ins / Outs</div>
           <div className="stat-value">
             {summary.attendance.todayCheckIns}{' '}
-            <span style={{ fontSize: '1.25rem', color: 'var(--text-muted)' }}>
+            <span className="admin-dash-stat-denom">
               / {summary.attendance.todayCheckOuts}
             </span>
           </div>
-          <div className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: '0.35rem' }}>
+          <div className="font-mono admin-dash-stat-meta">
             Active Clients: {summary.attendance.totalActiveClients}
           </div>
         </div>
@@ -116,23 +117,23 @@ export function AdminDashboard() {
           <div className="eyebrow">Equipment Readiness</div>
           <div className="stat-value">
             {summary.equipment.available}
-            <span style={{ fontSize: '1.25rem', color: 'var(--text-muted)' }}>
+            <span className="admin-dash-stat-denom">
               /{summary.equipment.total}
             </span>
           </div>
-          <div className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--status-warning)', marginTop: '0.35rem' }}>
+          <div className="font-mono admin-dash-stat-meta admin-dash-stat-meta-warning">
             Under Maintenance: {summary.equipment.underMaintenance}
           </div>
         </div>
         <div className="stat-card">
           <div className="eyebrow">Inventory & Bulletins</div>
-          <div className="stat-value" style={{ color: summary.inventory.lowStockCount > 0 ? 'var(--status-warning)' : 'var(--text-primary)' }}>
+          <div className={`stat-value ${summary.inventory.lowStockCount > 0 ? 'admin-dash-stat-warning' : 'admin-dash-stat-primary'}`}>
             {summary.inventory.lowStockCount}
-            <span style={{ fontSize: '1rem', color: 'var(--text-secondary)', marginLeft: '0.35rem' }}>
+            <span className="admin-dash-stat-unit">
               LOW STOCK
             </span>
           </div>
-          <div className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: '0.35rem' }}>
+          <div className="font-mono admin-dash-stat-meta">
             Published Notices: {summary.announcements.published} ({summary.announcements.drafts} Drafts)
           </div>
         </div>
@@ -150,33 +151,27 @@ export function AdminDashboard() {
       <div className="grid-2">
         <div className="panel">
           <div className="panel-header">
-            <h2 className="font-display" style={{ fontSize: '1.45rem' }}>
+            <h2 className="font-display admin-dash-panel-title">
               Low-Stock Inventory Alerts
             </h2>
-            <Link to="/admin/items" className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--gold-primary)' }}>
+            <Link to="/admin/items" className="font-mono admin-dash-panel-link">
               Manage Items →
             </Link>
           </div>
           {summary.inventory.lowStockProducts.length === 0 ? (
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
+            <p className="admin-dash-empty-text">
               All active counter products are above their low-stock thresholds.
             </p>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+            <div className="admin-dash-alert-list">
               {summary.inventory.lowStockProducts.map((p) => (
                 <div
                   key={p.id}
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    paddingBottom: '0.55rem',
-                    borderBottom: '1px solid var(--border-structural)'
-                  }}
+                  className="admin-dash-alert-row"
                 >
                   <div>
-                    <div style={{ fontWeight: 600 }}>{p.name}</div>
-                    <div className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                    <div className="admin-dash-item-name">{p.name}</div>
+                    <div className="font-mono admin-dash-item-sub">
                       Threshold: {p.lowStockThreshold}
                     </div>
                   </div>
@@ -189,34 +184,31 @@ export function AdminDashboard() {
 
         <div className="panel">
           <div className="panel-header">
-            <h2 className="font-display" style={{ fontSize: '1.45rem' }}>
+            <h2 className="font-display admin-dash-panel-title">
               Equipment Under Maintenance
             </h2>
-            <Link to="/admin/equipment" className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--gold-primary)' }}>
+            <Link to="/admin/equipment" className="font-mono admin-dash-panel-link">
               Equipment Registry →
             </Link>
           </div>
           {summary.equipment.maintenanceList.length === 0 ? (
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
+            <p className="admin-dash-empty-text">
               No equipment currently marked under maintenance.
             </p>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+            <div className="admin-dash-alert-list">
               {summary.equipment.maintenanceList.map((eq) => (
                 <div
                   key={eq.id}
-                  style={{
-                    paddingBottom: '0.55rem',
-                    borderBottom: '1px solid var(--border-structural)'
-                  }}
+                  className="admin-dash-maint-item"
                 >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <Link to={`/admin/equipment/${eq.id}`} style={{ fontWeight: 600, color: 'var(--gold-primary)' }}>
+                  <div className="admin-dash-maint-head">
+                    <Link to={`/admin/equipment/${eq.id}`} className="admin-dash-maint-link">
                       {eq.name}
                     </Link>
                     <StatusBadge status={eq.status} />
                   </div>
-                  <div style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>
+                  <div className="admin-dash-maint-notes">
                     {eq.notes}
                   </div>
                 </div>
@@ -230,25 +222,19 @@ export function AdminDashboard() {
       <div className="grid-2">
         <div className="panel">
           <div className="panel-header">
-            <h2 className="font-display" style={{ fontSize: '1.45rem' }}>
+            <h2 className="font-display admin-dash-panel-title">
               Recent Floor Attendance
             </h2>
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+          <div className="admin-dash-feed-list">
             {summary.attendance.recentSessions.map((s) => (
               <div
                 key={s.id}
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  paddingBottom: '0.5rem',
-                  borderBottom: '1px solid var(--border-structural)'
-                }}
+                className="admin-dash-feed-row"
               >
                 <div>
-                  <div style={{ fontWeight: 600 }}>{s.clientName}</div>
-                  <div className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                  <div className="admin-dash-item-name">{s.clientName}</div>
+                  <div className="font-mono admin-dash-item-sub">
                     {formatDateTime(s.checkInAt)} · {s.checkInMethod}
                   </div>
                 </div>
@@ -260,32 +246,28 @@ export function AdminDashboard() {
 
         <div className="panel">
           <div className="panel-header">
-            <h2 className="font-display" style={{ fontSize: '1.45rem' }}>
+            <h2 className="font-display admin-dash-panel-title">
               Recent Audit Activity
             </h2>
-            <Link to="/admin/logs" className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--gold-primary)' }}>
+            <Link to="/admin/logs" className="font-mono admin-dash-panel-link">
               Full Logs →
             </Link>
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+          <div className="admin-dash-feed-list">
             {summary.recentAuditLogs.slice(0, 8).map((log) => (
               <div
                 key={log.id}
-                style={{
-                  paddingBottom: '0.5rem',
-                  borderBottom: '1px solid var(--border-structural)',
-                  fontSize: '0.85rem'
-                }}
+                className="admin-dash-audit-row"
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', gap: '0.5rem' }}>
-                  <span className="font-mono" style={{ color: 'var(--gold-primary)', fontSize: '0.72rem' }}>
+                <div className="admin-dash-audit-head">
+                  <span className="font-mono admin-dash-audit-action">
                     [{log.category}] {log.action}
                   </span>
-                  <span className="font-mono" style={{ color: 'var(--text-muted)', fontSize: '0.7rem' }}>
+                  <span className="font-mono admin-dash-audit-time">
                     {formatDateTime(log.createdAt)}
                   </span>
                 </div>
-                <div style={{ color: 'var(--text-secondary)' }}>
+                <div className="admin-dash-audit-actor">
                   {log.actorName} → {log.targetLabel || log.targetId}
                 </div>
               </div>
@@ -303,32 +285,23 @@ export function AdminDashboard() {
         {qrModal.error ? (
           <div className="alert alert-error">{qrModal.error}</div>
         ) : !qrModal.data ? (
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem', paddingBlock: '1rem' }}>
+          <div className="admin-dash-qr-loading">
             <Skeleton type="rect" width="220px" height="220px" label="Generating registration QR..." />
             <Skeleton type="text" lines={2} width="16rem" label="Generating registration QR..." />
           </div>
         ) : (
-          <div style={{ textAlign: 'center' }}>
+          <div className="admin-dash-qr-body">
             <QRCodeDisplay
               value={registrationFullUrl}
               size={220}
               caption="SCAN TO REGISTER (SINGLE-USE · 30 MIN)"
             />
-            <div
-              className="font-mono"
-              style={{
-                marginTop: '1rem',
-                padding: '0.65rem',
-                backgroundColor: 'var(--bg-steel)',
-                fontSize: '0.72rem',
-                wordBreak: 'break-all'
-              }}
-            >
-              <a href={qrModal.data.registrationPath} target="_blank" rel="noreferrer" style={{ color: 'var(--gold-primary)' }}>
+            <div className="font-mono admin-dash-qr-url-box">
+              <a href={qrModal.data.registrationPath} target="_blank" rel="noreferrer" className="admin-dash-qr-link">
                 {registrationFullUrl}
               </a>
             </div>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.82rem', marginTop: '0.75rem' }}>
+            <p className="admin-dash-qr-note">
               Expires at {formatDateTime(qrModal.data.expiresAt)}. Automatically locks after 1
               account creation.
             </p>

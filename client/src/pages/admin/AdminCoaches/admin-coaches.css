@@ -1,3 +1,80 @@
+.admin-coaches-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.admin-coaches-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.admin-coaches-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.admin-coaches-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.admin-coaches-order-hint {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.admin-coaches-order-hint.admin-coaches-order-hint-unsaved {
+  color: var(--gold-primary);
+}
+
+.catalog-img-box img.admin-coaches-photo {
+  object-position: center 20%;
+}
+
+.admin-coaches-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.admin-coaches-card-name {
+  font-size: 1.5rem;
+}
+
+.admin-coaches-card-title {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.admin-coaches-card-bio {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.admin-coaches-card-actions {
+  display: flex;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+}
+
+.btn.admin-coaches-edit-btn {
+  flex: 1;
+}
+
+.btn.admin-coaches-submit-btn {
+  width: 100%;
+}
+
 /* Coach Drag-and-Drop Reorder Cards */
 .coach-card-draggable {
   cursor: grab;

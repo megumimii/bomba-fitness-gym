@@ -1,0 +1,29 @@
+.admin-logs-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.admin-logs-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.data-table td.admin-logs-cell-time {
+  font-size: 0.76rem;
+}
+
+.data-table td.admin-logs-cell-action {
+  font-size: 0.78rem;
+}
+
+.admin-logs-actor-role {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.data-table td.admin-logs-cell-details {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}

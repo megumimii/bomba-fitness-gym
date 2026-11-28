@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../../context/AuthContext.jsx';
 import { LoadingButton } from '../../../components/ui/LoadingButton/LoadingButton.jsx';
+import './force-change-password-page.css';
 
 export function ForceChangePasswordPage() {
   const { user, apiFetch, refreshUser, logout } = useAuth();
@@ -52,16 +53,16 @@ export function ForceChangePasswordPage() {
   };
 
   return (
-    <section className="section-block" style={{ borderBottom: 'none' }}>
-      <div className="container" style={{ maxWidth: '32rem' }}>
-        <div className="panel" style={{ borderColor: 'var(--status-warning)' }}>
-          <span className="badge badge-warning" style={{ marginBottom: '0.75rem' }}>
+    <section className="section-block force-pw-section">
+      <div className="container force-pw-container">
+        <div className="panel force-pw-panel">
+          <span className="badge badge-warning force-pw-badge">
             Security Action Required
           </span>
-          <h1 className="section-title" style={{ marginBottom: '0.5rem' }}>
+          <h1 className="section-title force-pw-title">
             Set Your Personal Password
           </h1>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '1.25rem' }}>
+          <p className="force-pw-lead">
             Your account was created with an initial temporary password. For your security, set a
             new password before accessing your account.
           </p>
@@ -93,11 +94,10 @@ export function ForceChangePasswordPage() {
               />
             </div>
 
-            <div style={{ display: 'flex', gap: '0.75rem', marginTop: '0.5rem' }}>
+            <div className="force-pw-actions">
               <LoadingButton
                 type="submit"
-                className="btn btn-primary"
-                style={{ flex: 1 }}
+                className="btn btn-primary force-pw-submit-btn"
                 loading={submitting}
                 loadingText="Updating..."
               >

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useOutletContext } from 'react-router-dom';
 import { ArrowRight, Dumbbell, Shield } from 'lucide-react';
 import { Skeleton } from '../../../components/ui/Skeleton/Skeleton.jsx';
+import { WhyBombaShowcase } from '../../../components/sections/WhyBombaShowcase/WhyBombaShowcase.jsx';
 import { formatDateTime, formatPhp, GYM_INFO } from '../../../utils/formatters.js';
 import './home-page.css';
 
@@ -30,29 +31,6 @@ export function HomePage() {
       })
       .finally(() => setLoading(false));
   }, []);
-
-  const pillars = [
-    {
-      num: '01',
-      title: 'Serious Iron & Maintained Racks',
-      body: 'Competition racks, plate-loaded presses, full dumbbell runs, and daily inspected cables built for real progression.'
-    },
-    {
-      num: '02',
-      title: 'Zero-Ego Local Floor Culture',
-      body: 'A disciplined training room in Turo, Bocaue where first-time lifters and seasoned athletes train side by side.'
-    },
-    {
-      num: '03',
-      title: 'Live Floor Transparency',
-      body: 'Check current gym occupancy and live equipment availability online before you ever pack your gym bag.'
-    },
-    {
-      num: '04',
-      title: 'Straightforward ₱80 Day Pass',
-      body: 'No hidden contracts, no predatory auto-billing. Walk in, scan at the desk, put the work in.'
-    }
-  ];
 
   return (
     <div className="landing-page">
@@ -131,24 +109,8 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 3. WHY TRAIN AT BOMBA FITNESS — ARCHITECTURAL NUMBERED STRIP */}
-      <section id="why-bomba" className="landing-section landing-section-alt">
-        <div className="full-wrap">
-          <div className="landing-section-head">
-            <h2 className="landing-heading">Why Train At Bomba Fitness</h2>
-          </div>
-
-          <div className="pillars-editorial">
-            {pillars.map((p) => (
-              <div key={p.num} className="pillar-editorial-col">
-                <div className="pillar-editorial-num">{p.num}</div>
-                <h3 className="item-heading">{p.title}</h3>
-                <p className="item-copy">{p.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* 3. WHY TRAIN AT BOMBA FITNESS — STICKY THREE.JS + GSAP 4-SCENE SHOWCASE */}
+      <WhyBombaShowcase currentOccupancy={currentOccupancy} />
 
       {/* 4. EQUIPMENT FLOOR — FULL-WIDTH EDITORIAL GRID */}
       <section className="landing-section">
@@ -270,12 +232,12 @@ export function HomePage() {
                     {ann.eventDate ? (
                       <>
                         <div className="meta-line-muted">EVENT DATE</div>
-                        <div className="font-mono" style={{ fontSize: '0.85rem', color: 'var(--text-primary)' }}>
+                        <div className="font-mono home-event-date">
                           {formatDateTime(ann.eventDate)}
                         </div>
                       </>
                     ) : null}
-                    <span className="text-cta-link" style={{ justifyContent: 'flex-end', marginTop: '0.35rem' }}>
+                    <span className="text-cta-link home-announcement-cta">
                       Read Details <ArrowRight size={14} />
                     </span>
                   </div>
@@ -313,7 +275,7 @@ export function HomePage() {
             <div className="pricing-slab">
               <div className="meta-line-muted">REGULAR TRAINING</div>
               <h3 className="pricing-slab-title">Monthly Pass</h3>
-              <div className="pricing-slab-amount" style={{ color: 'var(--text-primary)' }}>
+              <div className="pricing-slab-amount home-pricing-amount-neutral">
                 PLACEHOLDER
                 <span>/ MONTH</span>
               </div>
@@ -330,15 +292,15 @@ export function HomePage() {
       <section className="landing-cta-band">
         <div className="full-wrap landing-cta-inner">
           <div>
-            <h2 className="landing-heading" style={{ fontSize: 'clamp(2.5rem, 5vw, 4.25rem)' }}>
+            <h2 className="landing-heading home-cta-heading">
               Ready To Train In Bocaue?
             </h2>
-            <p className="landing-lead" style={{ marginTop: '0.6rem' }}>
+            <p className="landing-lead home-cta-lead">
               {GYM_INFO.location} · Open {GYM_INFO.hours}. Register at the front desk via QR code or
               offline walk-in onboarding.
             </p>
           </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
+          <div className="home-cta-actions">
             <a
               href={GYM_INFO.facebookUrl}
               target="_blank"

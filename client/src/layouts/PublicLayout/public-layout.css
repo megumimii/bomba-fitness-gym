@@ -1,4 +1,16 @@
 /* Top Utility Bar, Overlay Navbar & Site Footer */
+.public-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.public-main {
+  flex: 1;
+  width: 100%;
+}
+
 .utility-bar {
   width: 100%;
   background-color: #000000;
@@ -70,6 +82,10 @@
 .utility-cta-dark:hover {
   background-color: var(--text-primary);
   color: #0a0a0a;
+}
+
+.site-header:not(.site-header-overlay) {
+  border-bottom: 1px solid var(--border-structural) !important;
 }
 
 .site-header-overlay {
@@ -165,6 +181,25 @@
 
 .footer-links a:hover {
   color: var(--text-primary);
+}
+
+.footer-brand-lockup {
+  margin-bottom: 1rem;
+}
+
+.brand-logo-clean.footer-brand-logo {
+  width: 3.25rem;
+  height: 3.25rem;
+}
+
+.footer-tagline {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  max-width: 24rem;
+}
+
+.footer-links a.footer-fb-link {
+  color: var(--gold-primary);
 }
 
 .footer-bottom {

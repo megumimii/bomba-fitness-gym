@@ -229,41 +229,6 @@
   gap: 0.45rem;
 }
 
-/* Why Bomba — Full-Width Numbered Architectural Strip */
-.pillars-editorial {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  border-top: 1px solid var(--border-structural);
-  border-bottom: 1px solid var(--border-structural);
-}
-
-.pillar-editorial-col {
-  padding: 2.25rem 2rem 2.25rem 0;
-  padding-left: 2rem;
-  border-right: 1px solid var(--border-structural);
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-
-.pillar-editorial-col:first-child {
-  padding-left: 0;
-}
-
-.pillar-editorial-col:last-child {
-  border-right: none;
-  padding-right: 0;
-}
-
-.pillar-editorial-num {
-  font-family: var(--font-display);
-  font-size: 3.5rem;
-  font-weight: 800;
-  line-height: 0.9;
-  color: var(--gold-primary);
-  margin-bottom: 0.35rem;
-}
-
 /* Equipment — Clean Editorial Grid */
 .equipment-editorial-grid {
   display: grid;
@@ -453,24 +418,39 @@
   gap: 2rem;
 }
 
+.home-event-date {
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
+.home-announcement-cta {
+  justify-content: flex-end;
+  margin-top: 0.35rem;
+}
+
+.pricing-slab-amount.home-pricing-amount-neutral {
+  color: var(--text-primary);
+}
+
+.landing-heading.home-cta-heading {
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
+}
+
+.home-cta-lead {
+  margin-top: 0.6rem;
+}
+
+.home-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.site-header {
+  border-bottom: none !important;
+}
+
 @media (max-width: 68rem) {
-  .pillars-editorial {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .pillar-editorial-col {
-    padding: 1.75rem 1.25rem;
-    border-bottom: 1px solid var(--border-structural);
-  }
-
-  .pillar-editorial-col:first-child {
-    padding-left: 1.25rem;
-  }
-
-  .pillar-editorial-col:nth-child(2n) {
-    border-right: none;
-  }
-
   .coaches-editorial-grid,
   .equipment-editorial-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -516,14 +496,12 @@
   }
 
   .coaches-editorial-grid,
-  .pillars-editorial,
   .equipment-editorial-grid,
   .product-ledger-grid,
   .pricing-split {
     grid-template-columns: 1fr;
   }
 
-  .pillar-editorial-col,
   .pricing-slab:first-child {
     border-right: none;
     padding-inline: 0;

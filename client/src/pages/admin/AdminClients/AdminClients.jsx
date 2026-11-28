@@ -14,6 +14,7 @@ import { SearchBar } from '../../../components/ui/SearchBar/SearchBar.jsx';
 import { Skeleton } from '../../../components/ui/Skeleton/Skeleton.jsx';
 import { StatusBadge } from '../../../components/ui/StatusBadge/StatusBadge.jsx';
 import { formatDateTime } from '../../../utils/formatters.js';
+import './admin-clients.css';
 
 export function AdminClients() {
   const { apiFetch } = useAuth();
@@ -121,13 +122,13 @@ export function AdminClients() {
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
+    <div className="admin-clients-page">
+      <div className="admin-clients-header">
         <div>
           <span className="eyebrow">Directory</span>
           <h1 className="section-title">Clients Management</h1>
         </div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem' }}>
+        <div className="admin-clients-header-actions">
           <LoadingButton
             type="button"
             className="btn btn-secondary btn-sm"
@@ -162,7 +163,7 @@ export function AdminClients() {
           onChange={setSearch}
           placeholder="Search name, username, email, phone..."
         />
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+        <div className="admin-clients-filters">
           <FilterChips
             options={['ACTIVE', 'ARCHIVED', 'ALL']}
             value={statusFilter}
@@ -201,7 +202,7 @@ export function AdminClients() {
                 <th>Account</th>
                 <th>Visits</th>
                 <th>Registered</th>
-                <th style={{ textAlign: 'right' }}>Actions</th>
+                <th className="admin-clients-col-right">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -215,17 +216,17 @@ export function AdminClients() {
                     <td>
                       <Link
                         to={`/admin/clients/${c.uid}`}
-                        style={{ fontWeight: 600, color: 'var(--gold-primary)' }}
+                        className="admin-clients-name-link"
                       >
                         {c.fullName}
                       </Link>
-                      <div className="font-mono" style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+                      <div className="font-mono admin-clients-cell-sub">
                         @{c.username}
                       </div>
                     </td>
                     <td>
-                      <div style={{ fontSize: '0.85rem' }}>{c.email}</div>
-                      <div className="font-mono" style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+                      <div className="admin-clients-email">{c.email}</div>
+                      <div className="font-mono admin-clients-cell-sub">
                         {c.phone}
                       </div>
                     </td>
@@ -239,11 +240,11 @@ export function AdminClients() {
                       <StatusBadge status={c.accountStatus} />
                     </td>
                     <td className="font-mono">{c.totalVisits || 0}</td>
-                    <td className="font-mono" style={{ fontSize: '0.78rem' }}>
+                    <td className="font-mono admin-clients-cell-date">
                       {formatDateTime(c.createdAt)}
                     </td>
-                    <td style={{ textAlign: 'right' }}>
-                      <div style={{ display: 'inline-flex', gap: '0.45rem' }}>
+                    <td className="admin-clients-col-right">
+                      <div className="admin-clients-row-actions">
                         <Link to={`/admin/clients/${c.uid}`} className="btn btn-secondary btn-sm">
                           View
                         </Link>
@@ -287,12 +288,12 @@ export function AdminClients() {
             <div className="alert alert-success">
               Created client <strong>{walkInResult.client.fullName}</strong>.
             </div>
-            <div className="panel" style={{ borderColor: 'var(--gold-primary)', marginBottom: '1rem' }}>
+            <div className="panel admin-clients-temp-panel">
               <div className="eyebrow">One-Time Temporary Password</div>
-              <div className="font-mono" style={{ fontSize: '1.5rem', color: 'var(--gold-bright)', marginBlock: '0.4rem' }}>
+              <div className="font-mono admin-clients-temp-password">
                 {walkInResult.temporaryPassword}
               </div>
-              <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
+              <p className="admin-clients-temp-notice">
                 {walkInResult.notice}
               </p>
             </div>
@@ -352,8 +353,7 @@ export function AdminClients() {
             </div>
             <LoadingButton
               type="submit"
-              className="btn btn-primary"
-              style={{ width: '100%' }}
+              className="btn btn-primary admin-clients-submit-btn"
               loading={savingWalkIn}
               loadingText="Creating..."
             >
@@ -369,14 +369,14 @@ export function AdminClients() {
         title="30-Minute Single-Use Registration QR"
       >
         {qrModal.data && (
-          <div style={{ textAlign: 'center' }}>
+          <div className="admin-clients-qr-body">
             <QRCodeDisplay
               value={`${window.location.origin}${qrModal.data.registrationPath}`}
               size={220}
               caption="SCAN TO REGISTER (30-MIN SINGLE USE)"
             />
-            <div className="font-mono" style={{ marginTop: '1rem', fontSize: '0.75rem', wordBreak: 'break-all' }}>
-              <a href={qrModal.data.registrationPath} target="_blank" rel="noreferrer" style={{ color: 'var(--gold-primary)' }}>
+            <div className="font-mono admin-clients-qr-url">
+              <a href={qrModal.data.registrationPath} target="_blank" rel="noreferrer" className="admin-clients-qr-link">
                 {`${window.location.origin}${qrModal.data.registrationPath}`}
               </a>
             </div>

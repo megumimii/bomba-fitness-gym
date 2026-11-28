@@ -45,16 +45,16 @@ function ChartTooltip({ active, payload, mode }) {
             <span>Day Pass</span>
             <strong>{row.dayPassCheckIns}</strong>
           </div>
-          <div className="dashboard-chart-tooltip-row" style={{ marginTop: '0.25rem', paddingTop: '0.25rem', borderTop: '1px solid var(--border-structural)' }}>
+          <div className="dashboard-chart-tooltip-row dashboard-chart-tooltip-total">
             <span>Total Check-Ins</span>
-            <strong style={{ color: 'var(--gold-primary)' }}>{row.totalCheckIns}</strong>
+            <strong className="dashboard-chart-accent">{row.totalCheckIns}</strong>
           </div>
         </>
       ) : (
         <>
           <div className="dashboard-chart-tooltip-row">
             <span>Revenue</span>
-            <strong style={{ color: 'var(--gold-primary)' }}>{formatPhp(row.revenuePhp)}</strong>
+            <strong className="dashboard-chart-accent">{formatPhp(row.revenuePhp)}</strong>
           </div>
           <div className="dashboard-chart-tooltip-row">
             <span>Units Sold</span>
@@ -99,7 +99,7 @@ export function DashboardCharts({ charts, days, loading, onDaysChange }) {
       <div className="dashboard-charts-toolbar">
         <div className="dashboard-chart-meta">
           <span className="eyebrow">Operations Pulse</span>
-          <span className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+          <span className="font-mono dashboard-chart-range">
             Last {days} Days · Asia/Manila (PHT)
           </span>
         </div>
@@ -110,21 +110,21 @@ export function DashboardCharts({ charts, days, loading, onDaysChange }) {
         {/* LEFT 50%: ATTENDANCE TREND */}
         <div className="panel" role="region" aria-label="Attendance Trend Chart">
           <div className="panel-header">
-            <h2 className="font-display" style={{ fontSize: '1.45rem' }}>
+            <h2 className="font-display dashboard-chart-title">
               Attendance Trend
             </h2>
-            <span className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--gold-primary)' }}>
+            <span className="font-mono dashboard-chart-stat">
               {totals.totalCheckIns} Check-Ins
             </span>
           </div>
 
           <div className="dashboard-chart-legend" aria-hidden="true">
             <span className="dashboard-legend-item">
-              <span className="dashboard-legend-swatch" style={{ backgroundColor: 'var(--gold-primary)' }} />
+              <span className="dashboard-legend-swatch dashboard-legend-swatch-gold" />
               Monthly Members ({totals.memberCheckIns})
             </span>
             <span className="dashboard-legend-item">
-              <span className="dashboard-legend-swatch" style={{ backgroundColor: '#6b7280' }} />
+              <span className="dashboard-legend-swatch dashboard-legend-swatch-slate" />
               Day Pass ({totals.dayPassCheckIns})
             </span>
           </div>
@@ -186,20 +186,20 @@ export function DashboardCharts({ charts, days, loading, onDaysChange }) {
         {/* RIGHT 50%: COUNTER SALES REVENUE */}
         <div className="panel" role="region" aria-label="Counter Sales Revenue Chart">
           <div className="panel-header">
-            <h2 className="font-display" style={{ fontSize: '1.45rem' }}>
+            <h2 className="font-display dashboard-chart-title">
               Counter Sales Revenue
             </h2>
-            <span className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--gold-primary)' }}>
+            <span className="font-mono dashboard-chart-stat">
               {formatPhp(totals.totalRevenuePhp)} · {totals.totalUnitsSold} Units
             </span>
           </div>
 
           <div className="dashboard-chart-legend" aria-hidden="true">
             <span className="dashboard-legend-item">
-              <span className="dashboard-legend-swatch" style={{ backgroundColor: 'var(--gold-primary)' }} />
+              <span className="dashboard-legend-swatch dashboard-legend-swatch-gold" />
               Daily Sales Revenue (PHP)
             </span>
-            <span className="dashboard-legend-item" style={{ color: 'var(--text-muted)' }}>
+            <span className="dashboard-legend-item dashboard-legend-item-muted">
               {totals.totalSalesCount} Sale{totals.totalSalesCount === 1 ? '' : 's'}
             </span>
           </div>

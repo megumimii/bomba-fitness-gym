@@ -1,0 +1,145 @@
+/* Attendant Check-In & Check-Out Terminal */
+.attendant-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.attendant-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.section-title.attendant-title {
+  margin-top: 0.25rem;
+}
+
+.attendant-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.attendant-panel-title {
+  font-size: 1.5rem;
+}
+
+.attendant-qr-icon {
+  display: inline;
+  margin-right: 0.5rem;
+  color: var(--gold-primary);
+}
+
+.attendant-qr-reader {
+  margin-bottom: 1rem;
+  border: 1px solid var(--gold-muted);
+}
+
+.attendant-qr-input-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.panel.attendant-preview-card {
+  margin-top: 1rem;
+  background-color: var(--bg-steel);
+}
+
+.panel.attendant-preview-card--ready {
+  border-color: var(--gold-primary);
+}
+
+.panel.attendant-preview-card--cooldown {
+  border-color: var(--status-warning);
+}
+
+.attendant-preview-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.6rem;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.attendant-preview-badges {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.attendant-preview-name {
+  font-size: 1.8rem;
+}
+
+.attendant-preview-meta {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+.alert.attendant-cooldown-alert {
+  margin-bottom: 0.75rem;
+}
+
+.attendant-preview-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.btn.attendant-confirm-btn {
+  flex: 1;
+}
+
+.table-wrap.attendant-lookup-table {
+  margin-top: 1rem;
+}
+
+.data-table th.attendant-action-col,
+.data-table td.attendant-action-col {
+  text-align: right;
+}
+
+.attendant-member-name {
+  font-weight: 600;
+}
+
+.attendant-member-handle {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.panel-header.attendant-active-header {
+  flex-wrap: wrap;
+}
+
+.panel.attendant-password-panel {
+  border-color: var(--gold-primary);
+  background-color: var(--bg-steel);
+  margin-bottom: 1rem;
+}
+
+.attendant-temp-password {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--gold-bright);
+  margin-block: 0.5rem;
+}
+
+.attendant-walkin-notice {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.attendant-walkin-intro {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  margin-bottom: 1rem;
+}
+
+.btn.attendant-submit-btn {
+  width: 100%;
+}

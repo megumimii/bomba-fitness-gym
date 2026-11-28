@@ -9,6 +9,7 @@ import { StatusBadge } from '../../../components/ui/StatusBadge/StatusBadge.jsx'
 import { useDebounce } from '../../../hooks/useDebounce.js';
 import { usePagination } from '../../../hooks/usePagination.js';
 import { formatPhp } from '../../../utils/formatters.js';
+import './products-page.css';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
 
@@ -34,7 +35,7 @@ export function ProductsPage() {
   const pagination = usePagination(products, 9, `${debouncedSearch}|${category}`);
 
   return (
-    <section className="section-block" style={{ borderBottom: 'none' }}>
+    <section className="section-block products-page-section">
       <div className="container">
         <div className="section-header-row">
           <div>
@@ -77,8 +78,8 @@ export function ProductsPage() {
                     )}
                   </div>
                   <div className="catalog-body">
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <span className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--gold-primary)' }}>
+                    <div className="products-page-card-meta">
+                      <span className="font-mono products-page-category">
                         {prod.category}
                       </span>
                       <StatusBadge
@@ -86,21 +87,13 @@ export function ProductsPage() {
                         label={prod.currentStock > 0 ? `${prod.currentStock} Left` : 'Out of Stock'}
                       />
                     </div>
-                    <h2 className="font-display" style={{ fontSize: '1.5rem' }}>
+                    <h2 className="font-display products-page-card-title">
                       {prod.name}
                     </h2>
-                    <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', flex: 1 }}>
+                    <p className="products-page-card-desc">
                       {prod.description}
                     </p>
-                    <div
-                      className="font-display"
-                      style={{
-                        fontSize: '2rem',
-                        color: 'var(--gold-primary)',
-                        borderTop: '1px solid var(--border-structural)',
-                        paddingTop: '0.6rem'
-                      }}
-                    >
+                    <div className="font-display products-page-card-price">
                       {formatPhp(prod.pricePhp)}
                     </div>
                   </div>

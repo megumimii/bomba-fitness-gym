@@ -9,6 +9,7 @@ import { Pagination } from '../../../components/ui/Pagination/Pagination.jsx';
 import { Skeleton } from '../../../components/ui/Skeleton/Skeleton.jsx';
 import { StatusBadge } from '../../../components/ui/StatusBadge/StatusBadge.jsx';
 import { formatDateTime, formatPhp, GYM_INFO } from '../../../utils/formatters.js';
+import './admin-reports.css';
 
 function getManilaToday() {
   return new Intl.DateTimeFormat('en-CA', {
@@ -350,13 +351,13 @@ export function AdminReports() {
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
+    <div className="admin-reports-page">
+      <div className="admin-reports-header">
         <div>
           <span className="eyebrow">{isInventory ? 'Inventory Reporting' : 'Attendance Reporting'}</span>
           <h1 className="section-title">End of Day Report Records</h1>
         </div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.65rem' }}>
+        <div className="admin-reports-header-actions">
           <FilterChips
             options={[
               { value: 'ATTENDANCE', label: 'Attendance' },
@@ -391,8 +392,8 @@ export function AdminReports() {
 
       {/* REPORT FILTER CONTROLS */}
       <div className="panel">
-        <div className="panel-header" style={{ flexWrap: 'wrap' }}>
-          <h2 className="font-display" style={{ fontSize: '1.35rem' }}>
+        <div className="panel-header admin-reports-panel-header">
+          <h2 className="font-display admin-reports-panel-title">
             {isInventory ? 'Inventory Report Parameters' : 'Attendance Report Parameters'}
           </h2>
           <FilterChips
@@ -411,9 +412,9 @@ export function AdminReports() {
             fetchReport();
           }}
         >
-          <div className="grid-4" style={{ alignItems: 'end' }}>
+          <div className="grid-4 admin-reports-params-grid">
             {mode === 'DAY' ? (
-              <div className="form-group" style={{ marginBottom: 0 }}>
+              <div className="form-group admin-reports-form-group">
                 <label className="form-label" htmlFor="eod-date">Date</label>
                 <input
                   id="eod-date"
@@ -426,7 +427,7 @@ export function AdminReports() {
               </div>
             ) : (
               <>
-                <div className="form-group" style={{ marginBottom: 0 }}>
+                <div className="form-group admin-reports-form-group">
                   <label className="form-label" htmlFor="eod-start-date">Start Date</label>
                   <input
                     id="eod-start-date"
@@ -437,7 +438,7 @@ export function AdminReports() {
                     onChange={(e) => setStartDate(e.target.value)}
                   />
                 </div>
-                <div className="form-group" style={{ marginBottom: 0 }}>
+                <div className="form-group admin-reports-form-group">
                   <label className="form-label" htmlFor="eod-end-date">End Date</label>
                   <input
                     id="eod-end-date"
@@ -451,7 +452,7 @@ export function AdminReports() {
               </>
             )}
 
-            <div className="form-group" style={{ marginBottom: 0 }}>
+            <div className="form-group admin-reports-form-group">
               <label className="form-label" htmlFor="eod-start-time">Start Time</label>
               <input
                 id="eod-start-time"
@@ -462,7 +463,7 @@ export function AdminReports() {
               />
             </div>
 
-            <div className="form-group" style={{ marginBottom: 0 }}>
+            <div className="form-group admin-reports-form-group">
               <label className="form-label" htmlFor="eod-end-time">End Time</label>
               <input
                 id="eod-end-time"
@@ -474,18 +475,7 @@ export function AdminReports() {
             </div>
           </div>
 
-          <div
-            style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              gap: '1rem',
-              marginTop: '1rem',
-              paddingTop: '1rem',
-              borderTop: '1px solid var(--border-structural)'
-            }}
-          >
+          <div className="admin-reports-filter-footer">
             {isInventory ? (
               <FilterChips
                 options={[
@@ -523,34 +513,34 @@ export function AdminReports() {
       {/* SUMMARY KPI STRIP + ADDITIONAL STATISTICS */}
       {activeReport && !loading && (
         isInventory ? (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+          <div className="admin-reports-summary">
             <div className="grid-4">
-              <div className="stat-card" style={{ borderColor: 'var(--gold-muted)' }}>
+              <div className="stat-card admin-reports-stat-featured">
                 <div className="eyebrow">Total Movements</div>
-                <div className="stat-value" style={{ color: 'var(--gold-primary)' }}>
+                <div className="stat-value admin-reports-stat-gold">
                   {activeReport.summary.totalMovements}
                 </div>
-                <div className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: '0.3rem' }}>
+                <div className="font-mono admin-reports-stat-meta">
                   Unique Products: {activeReport.summary.uniqueProductsMoved}
                 </div>
               </div>
               <div className="stat-card">
                 <div className="eyebrow">Units Sold</div>
                 <div className="stat-value">{activeReport.summary.unitsSold}</div>
-                <div className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: '0.3rem' }}>
+                <div className="font-mono admin-reports-stat-meta">
                   Sales Logged: {activeReport.summary.salesCount}
                 </div>
               </div>
               <div className="stat-card">
                 <div className="eyebrow">Est. Sales Value</div>
-                <div className="stat-value" style={{ color: 'var(--gold-primary)' }}>
+                <div className="stat-value admin-reports-stat-gold">
                   {formatPhp(activeReport.summary.estimatedSalesPhp)}
                 </div>
               </div>
               <div className="stat-card">
                 <div className="eyebrow">Units Added</div>
                 <div className="stat-value">{activeReport.summary.unitsAdded}</div>
-                <div className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: '0.3rem' }}>
+                <div className="font-mono admin-reports-stat-meta">
                   Restocks Logged: {activeReport.summary.additionsCount}
                 </div>
               </div>
@@ -560,33 +550,24 @@ export function AdminReports() {
               <div className="stat-card">
                 <div className="eyebrow">Net Stock Change</div>
                 <div
-                  className="stat-value"
-                  style={{
-                    color:
-                      activeReport.summary.netUnitsDelta >= 0
-                        ? 'var(--status-available)'
-                        : 'var(--status-warning)'
-                  }}
+                  className={`stat-value ${
+                    activeReport.summary.netUnitsDelta >= 0
+                      ? 'admin-reports-delta-pos'
+                      : 'admin-reports-delta-neg'
+                  }`}
                 >
                   {signedDelta(activeReport.summary.netUnitsDelta)}
                 </div>
-                <div className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: '0.3rem' }}>
+                <div className="font-mono admin-reports-stat-meta">
                   Adjustments: {activeReport.summary.adjustmentsCount}
                 </div>
               </div>
               <div className="stat-card">
                 <div className="eyebrow">Top Sold Item</div>
-                <div
-                  style={{
-                    fontWeight: 700,
-                    fontSize: '1.05rem',
-                    marginTop: '0.45rem',
-                    lineHeight: 1.25
-                  }}
-                >
+                <div className="admin-reports-top-item">
                   {activeReport.summary.topSoldProduct?.name || '—'}
                 </div>
-                <div className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: '0.3rem' }}>
+                <div className="font-mono admin-reports-stat-meta">
                   {activeReport.summary.topSoldProduct
                     ? `${activeReport.summary.topSoldProduct.units} sold · ${formatPhp(activeReport.summary.topSoldProduct.revenuePhp)}`
                     : 'No sales in period'}
@@ -597,30 +578,30 @@ export function AdminReports() {
                 <div className="stat-value">
                   {activeReport.summary.lowStockCount + activeReport.summary.outOfStockCount}
                 </div>
-                <div className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: '0.3rem' }}>
+                <div className="font-mono admin-reports-stat-meta">
                   Low: {activeReport.summary.lowStockCount} · Out: {activeReport.summary.outOfStockCount}
                 </div>
               </div>
               <div className="stat-card">
                 <div className="eyebrow">Current Catalog Value</div>
-                <div className="stat-value" style={{ fontSize: '1.65rem' }}>
+                <div className="stat-value admin-reports-stat-compact">
                   {formatPhp(activeReport.summary.currentCatalogValuePhp)}
                 </div>
-                <div className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: '0.3rem' }}>
+                <div className="font-mono admin-reports-stat-meta">
                   Units On Hand: {activeReport.summary.currentCatalogUnits}
                 </div>
               </div>
             </div>
           </div>
         ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+          <div className="admin-reports-summary">
             <div className="grid-4">
-              <div className="stat-card" style={{ borderColor: 'var(--gold-muted)' }}>
+              <div className="stat-card admin-reports-stat-featured">
                 <div className="eyebrow">Total Sessions</div>
-                <div className="stat-value" style={{ color: 'var(--gold-primary)' }}>
+                <div className="stat-value admin-reports-stat-gold">
                   {activeReport.summary.totalSessions}
                 </div>
-                <div className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: '0.3rem' }}>
+                <div className="font-mono admin-reports-stat-meta">
                   Unique Members: {activeReport.summary.uniqueMembers}
                 </div>
               </div>
@@ -636,9 +617,9 @@ export function AdminReports() {
                 <div className="eyebrow">Avg Duration</div>
                 <div className="stat-value">
                   {activeReport.summary.avgDurationMinutes}
-                  <span style={{ fontSize: '1rem', color: 'var(--text-muted)', marginLeft: '0.3rem' }}>MIN</span>
+                  <span className="admin-reports-stat-unit">MIN</span>
                 </div>
-                <div className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: '0.3rem' }}>
+                <div className="font-mono admin-reports-stat-meta">
                   Completed: {activeReport.summary.completed} · Inside: {activeReport.summary.stillInside}
                 </div>
               </div>
@@ -648,16 +629,13 @@ export function AdminReports() {
               <div className="stat-card">
                 <div className="eyebrow">Check-In Methods</div>
                 <div className="stat-value">{activeReport.summary.qrCheckIns}</div>
-                <div className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: '0.3rem' }}>
+                <div className="font-mono admin-reports-stat-meta">
                   QR: {activeReport.summary.qrCheckIns} · Manual: {activeReport.summary.manualCheckIns}
                 </div>
               </div>
               <div className="stat-card">
                 <div className="eyebrow">Peak Check-In Hour</div>
-                <div
-                  className="font-mono"
-                  style={{ fontWeight: 700, fontSize: '1rem', marginTop: '0.55rem', color: 'var(--gold-primary)' }}
-                >
+                <div className="stat-value">
                   {activeReport.summary.peakHourLabel}
                 </div>
               </div>
@@ -665,7 +643,7 @@ export function AdminReports() {
                 <div className="eyebrow">Longest Session</div>
                 <div className="stat-value">
                   {activeReport.summary.longestDurationMinutes}
-                  <span style={{ fontSize: '1rem', color: 'var(--text-muted)', marginLeft: '0.3rem' }}>MIN</span>
+                  <span className="admin-reports-stat-unit">MIN</span>
                 </div>
               </div>
               <div className="stat-card">
@@ -715,12 +693,12 @@ export function AdminReports() {
               ) : isInventory ? (
                 pagination.pageItems.map((l) => (
                   <tr key={l.id}>
-                    <td className="font-mono" style={{ fontSize: '0.78rem' }}>
+                    <td className="font-mono admin-reports-cell-time">
                       {formatDateTime(l.createdAt)}
                     </td>
                     <td>
-                      <div style={{ fontWeight: 600 }}>{l.productName}</div>
-                      <div className="font-mono" style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+                      <div className="admin-reports-cell-title">{l.productName}</div>
+                      <div className="font-mono admin-reports-cell-sub">
                         {l.category} · {formatPhp(l.unitPricePhp)}
                       </div>
                     </td>
@@ -728,11 +706,9 @@ export function AdminReports() {
                       <StatusBadge status={l.actionType} />
                     </td>
                     <td
-                      className="font-mono"
-                      style={{
-                        fontWeight: 600,
-                        color: l.quantityDelta >= 0 ? 'var(--status-available)' : 'var(--status-warning)'
-                      }}
+                      className={`font-mono admin-reports-cell-delta ${
+                        l.quantityDelta >= 0 ? 'admin-reports-delta-pos' : 'admin-reports-delta-neg'
+                      }`}
                     >
                       {signedDelta(l.quantityDelta)}
                     </td>
@@ -742,7 +718,7 @@ export function AdminReports() {
                     <td className="font-mono">{formatPhp(l.estimatedValuePhp)}</td>
                     <td>
                       <div>{l.reason}</div>
-                      <div className="font-mono" style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+                      <div className="font-mono admin-reports-cell-sub">
                         By {l.performedByName}
                       </div>
                     </td>
@@ -752,18 +728,18 @@ export function AdminReports() {
                 pagination.pageItems.map((s) => (
                   <tr key={s.id}>
                     <td>
-                      <div style={{ fontWeight: 600 }}>{s.clientName}</div>
-                      <div className="font-mono" style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+                      <div className="admin-reports-cell-title">{s.clientName}</div>
+                      <div className="font-mono admin-reports-cell-sub">
                         @{s.clientUsername}
                       </div>
                     </td>
                     <td>
                       <StatusBadge status={s.membershipType || 'NON_MEMBER'} />
                     </td>
-                    <td className="font-mono" style={{ fontSize: '0.78rem' }}>
+                    <td className="font-mono admin-reports-cell-time">
                       {formatDateTime(s.checkInAt)}
                     </td>
-                    <td className="font-mono" style={{ fontSize: '0.78rem' }}>
+                    <td className="font-mono admin-reports-cell-time">
                       {formatDateTime(s.checkOutAt)}
                     </td>
                     <td className="font-mono">

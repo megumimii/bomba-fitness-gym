@@ -1,0 +1,31 @@
+.section-block.products-page-section {
+  border-bottom: none;
+}
+
+.products-page-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.products-page-category {
+  font-size: 0.7rem;
+  color: var(--gold-primary);
+}
+
+.products-page-card-title {
+  font-size: 1.5rem;
+}
+
+.products-page-card-desc {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  flex: 1;
+}
+
+.products-page-card-price {
+  font-size: 2rem;
+  color: var(--gold-primary);
+  border-top: 1px solid var(--border-structural);
+  padding-top: 0.6rem;
+}

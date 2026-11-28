@@ -84,3 +84,39 @@
   font-size: 0.78rem;
   color: var(--text-primary);
 }
+
+.dashboard-chart-tooltip-total {
+  margin-top: 0.25rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--border-structural);
+}
+
+.dashboard-chart-tooltip-row strong.dashboard-chart-accent {
+  color: var(--gold-primary);
+}
+
+.dashboard-chart-range {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.dashboard-chart-title {
+  font-size: 1.45rem;
+}
+
+.dashboard-chart-stat {
+  font-size: 0.75rem;
+  color: var(--gold-primary);
+}
+
+.dashboard-legend-swatch-gold {
+  background-color: var(--gold-primary);
+}
+
+.dashboard-legend-swatch-slate {
+  background-color: #6b7280;
+}
+
+.dashboard-legend-item-muted {
+  color: var(--text-muted);
+}

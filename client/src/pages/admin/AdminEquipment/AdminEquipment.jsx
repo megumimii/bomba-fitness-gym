@@ -13,6 +13,7 @@ import { Pagination } from '../../../components/ui/Pagination/Pagination.jsx';
 import { SearchBar } from '../../../components/ui/SearchBar/SearchBar.jsx';
 import { Skeleton } from '../../../components/ui/Skeleton/Skeleton.jsx';
 import { StatusBadge } from '../../../components/ui/StatusBadge/StatusBadge.jsx';
+import './admin-equipment.css';
 
 export function AdminEquipment() {
   const { apiFetch } = useAuth();
@@ -149,8 +150,8 @@ export function AdminEquipment() {
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
+    <div className="admin-eq-page">
+      <div className="admin-eq-header">
         <div>
           <span className="eyebrow">Assets & Maintenance</span>
           <h1 className="section-title">Equipment Registry</h1>
@@ -168,7 +169,7 @@ export function AdminEquipment() {
 
       <div className="toolbar-row">
         <SearchBar value={search} onChange={setSearch} placeholder="Search equipment..." />
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+        <div className="admin-eq-filters">
           <FilterChips
             options={['ALL', 'AVAILABLE', 'UNDER_MAINTENANCE', 'UNAVAILABLE', 'RETIRED']}
             value={statusFilter}
@@ -194,7 +195,7 @@ export function AdminEquipment() {
                 <th>Category</th>
                 <th>Status</th>
                 <th>Notes</th>
-                <th style={{ textAlign: 'right' }}>Actions</th>
+                <th className="admin-eq-actions-col">Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -206,26 +207,26 @@ export function AdminEquipment() {
                 pagination.pageItems.map((eq) => (
                   <tr key={eq.id}>
                     <td>
-                      <Link to={`/admin/equipment/${eq.id}`} style={{ fontWeight: 600, color: 'var(--gold-primary)' }}>
+                      <Link to={`/admin/equipment/${eq.id}`} className="admin-eq-name-link">
                         {eq.name}
                       </Link>
                       {eq.isArchived && (
-                        <span className="badge badge-danger" style={{ marginLeft: '0.5rem' }}>
+                        <span className="badge badge-danger admin-eq-archived-badge">
                           Archived
                         </span>
                       )}
                     </td>
-                    <td className="font-mono" style={{ fontSize: '0.78rem' }}>
+                    <td className="font-mono admin-eq-category-cell">
                       {eq.category}
                     </td>
                     <td>
                       <StatusBadge status={eq.status} />
                     </td>
-                    <td style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', maxWidth: '20rem' }}>
+                    <td className="admin-eq-notes-cell">
                       {eq.notes || '—'}
                     </td>
-                    <td style={{ textAlign: 'right' }}>
-                      <div style={{ display: 'inline-flex', gap: '0.45rem' }}>
+                    <td className="admin-eq-actions-col">
+                      <div className="admin-eq-row-actions">
                         <Link to={`/admin/equipment/${eq.id}`} className="btn btn-secondary btn-sm">
                           History
                         </Link>
@@ -342,8 +343,7 @@ export function AdminEquipment() {
           />
           <LoadingButton
             type="submit"
-            className="btn btn-primary"
-            style={{ width: '100%' }}
+            className="btn btn-primary admin-eq-submit-btn"
             loading={saving}
             loadingText="Saving..."
           >
@@ -383,8 +383,7 @@ export function AdminEquipment() {
           </div>
           <LoadingButton
             type="submit"
-            className="btn btn-primary"
-            style={{ width: '100%' }}
+            className="btn btn-primary admin-eq-submit-btn"
             loading={updatingStatus}
             loadingText="Saving..."
           >

@@ -135,13 +135,13 @@ export function ClientPortalPage() {
   ];
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: 'var(--bg-obsidian)' }}>
+    <div className="portal-shell">
       <header className="site-header portal-header">
         <div className="container navbar-inner">
           <Link to="/" className="brand-lockup" onClick={() => setMenuOpen(false)}>
             <img src="/assets/bomba-logo.png" alt="Bomba Fitness" className="brand-logo" />
             <div>
-              <div className="brand-name" style={{ fontSize: '1.25rem' }}>
+              <div className="brand-name portal-brand-name">
                 MEMBER PORTAL
               </div>
               <div className="brand-sub">@{user?.username}</div>
@@ -207,16 +207,15 @@ export function ClientPortalPage() {
         </div>
       </header>
 
-      <div className="container" style={{ paddingBlock: '2rem' }}>
-        <div className="filter-chips portal-desktop-tabs" style={{ marginBottom: '1.75rem' }}>
+      <div className="container portal-main">
+        <div className="filter-chips portal-desktop-tabs">
           {tabs.map((t) => {
             const Icon = t.icon;
             return (
               <button
                 key={t.id}
                 type="button"
-                className={`chip ${tab === t.id ? 'active' : ''}`}
-                style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', padding: '0.6rem 1rem', fontSize: '0.8rem' }}
+                className={`chip portal-tab-chip ${tab === t.id ? 'active' : ''}`}
                 onClick={() => {
                   setNotice({ type: '', text: '' });
                   setTab(t.id);
@@ -235,23 +234,23 @@ export function ClientPortalPage() {
         )}
 
         {tab === 'HOME' && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+          <div className="portal-home-stack">
             <div className="grid-3">
               <div className="stat-card">
                 <div className="eyebrow">Account Status</div>
-                <div style={{ marginTop: '0.6rem' }}>
+                <div className="portal-stat-badge-wrap">
                   <StatusBadge status={user?.accountStatus} />
                 </div>
               </div>
               <div className="stat-card">
                 <div className="eyebrow">Floor Status</div>
-                <div style={{ marginTop: '0.6rem' }}>
+                <div className="portal-stat-badge-wrap">
                   <StatusBadge status={user?.attendanceStatus} />
                 </div>
               </div>
               <div className="stat-card">
                 <div className="eyebrow">Total Gym Visits</div>
-                <div className="stat-value" style={{ color: 'var(--gold-primary)' }}>
+                <div className="stat-value portal-stat-value-gold">
                   {user?.totalVisits || 0}
                 </div>
               </div>
@@ -260,7 +259,7 @@ export function ClientPortalPage() {
             <div className="grid-2">
               <div className="panel">
                 <div className="panel-header">
-                  <h2 className="font-display" style={{ fontSize: '1.5rem' }}>
+                  <h2 className="font-display portal-panel-title">
                     Recent Check-Ins
                   </h2>
                   <button type="button" className="btn btn-secondary btn-sm" onClick={() => setTab('QR')}>
@@ -270,25 +269,16 @@ export function ClientPortalPage() {
                 {loadingData ? (
                   <Skeleton type="list" rows={4} label="Loading recent check-ins..." />
                 ) : sessions.length === 0 ? (
-                  <p style={{ color: 'var(--text-secondary)' }}>No recorded gym visits yet.</p>
+                  <p className="portal-empty-note">No recorded gym visits yet.</p>
                 ) : (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+                  <div className="portal-checkins-list">
                     {sessions.slice(0, 5).map((s) => (
-                      <div
-                        key={s.id}
-                        style={{
-                          display: 'flex',
-                          justifyContent: 'space-between',
-                          alignItems: 'center',
-                          paddingBottom: '0.55rem',
-                          borderBottom: '1px solid var(--border-structural)'
-                        }}
-                      >
+                      <div key={s.id} className="portal-checkin-item">
                         <div>
-                          <div className="font-mono" style={{ fontSize: '0.82rem' }}>
+                          <div className="font-mono portal-checkin-time">
                             {formatDateTime(s.checkInAt)}
                           </div>
-                          <div className="font-mono" style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                          <div className="font-mono portal-checkin-duration">
                             {s.durationMinutes ? `${s.durationMinutes} min session` : 'Currently training'}
                           </div>
                         </div>
@@ -301,32 +291,28 @@ export function ClientPortalPage() {
 
               <div className="panel">
                 <div className="panel-header">
-                  <h2 className="font-display" style={{ fontSize: '1.5rem' }}>
+                  <h2 className="font-display portal-panel-title">
                     Gym Announcements
                   </h2>
-                  <Link to="/announcements" className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--gold-primary)' }}>
+                  <Link to="/announcements" className="font-mono portal-view-all-link">
                     View All →
                   </Link>
                 </div>
                 {loadingData ? (
                   <Skeleton type="list" rows={3} showTrailing={false} label="Loading announcements..." />
                 ) : (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+                  <div className="portal-announcements-list">
                     {announcements.slice(0, 3).map((a) => (
                       <Link
                         key={a.id}
                         to={`/announcements/${a.id}`}
-                        style={{
-                          display: 'block',
-                          borderBottom: '1px solid var(--border-structural)',
-                          paddingBottom: '0.65rem'
-                        }}
+                        className="portal-announcement-item"
                       >
-                        <div className="font-mono" style={{ fontSize: '0.7rem', color: 'var(--gold-primary)' }}>
+                        <div className="font-mono portal-announcement-category">
                           {a.category}
                         </div>
-                        <div style={{ fontWeight: 600 }}>{a.title}</div>
-                        <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>{a.summary}</div>
+                        <div className="portal-announcement-title">{a.title}</div>
+                        <div className="portal-announcement-summary">{a.summary}</div>
                       </Link>
                     ))}
                   </div>
@@ -337,12 +323,12 @@ export function ClientPortalPage() {
         )}
 
         {tab === 'QR' && (
-          <div className="panel" style={{ maxWidth: '30rem', textAlign: 'center', marginInline: 'auto' }}>
+          <div className="panel portal-qr-panel">
             <span className="eyebrow">Personal Attendance Pass</span>
-            <h2 className="section-title" style={{ marginTop: '0.3rem', marginBottom: '0.75rem' }}>
+            <h2 className="section-title portal-qr-title">
               {user?.fullName}
             </h2>
-            <div style={{ display: 'flex', justifyContent: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1.25rem' }}>
+            <div className="portal-qr-badges">
               <StatusBadge status={user?.attendanceStatus} />
               <StatusBadge status={user?.membershipType || 'NON_MEMBER'} />
             </div>
@@ -356,27 +342,16 @@ export function ClientPortalPage() {
               exportFileName={`bomba-qr-${user?.username || 'pass'}.png`}
             />
 
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', marginTop: '1rem' }}>
+            <p className="portal-qr-instructions">
               Present this QR code to the Bomba Fitness desk attendant when checking in or out.
             </p>
-            <div
-              className="font-mono"
-              style={{
-                marginTop: '0.75rem',
-                padding: '0.5rem',
-                backgroundColor: 'var(--bg-steel)',
-                fontSize: '0.7rem',
-                wordBreak: 'break-all',
-                color: 'var(--text-secondary)'
-              }}
-            >
+            <div className="font-mono portal-qr-payload">
               {user?.qrPayload}
             </div>
 
             <LoadingButton
               type="button"
-              className="btn btn-secondary btn-sm"
-              style={{ marginTop: '1rem' }}
+              className="btn btn-secondary btn-sm portal-rotate-btn"
               loading={rotatingQr}
               loadingText="Rotating..."
               onClick={handleRotateQr}
@@ -389,10 +364,10 @@ export function ClientPortalPage() {
         {tab === 'ATTENDANCE' && (
           <div className="panel">
             <div className="panel-header">
-              <h2 className="font-display" style={{ fontSize: '1.6rem' }}>
+              <h2 className="font-display portal-attendance-title">
                 Personal Attendance History
               </h2>
-              <span className="font-mono" style={{ fontSize: '0.8rem', color: 'var(--gold-primary)' }}>
+              <span className="font-mono portal-total-visits">
                 TOTAL VISITS: {user?.totalVisits || 0}
               </span>
             </div>
@@ -448,7 +423,7 @@ export function ClientPortalPage() {
           <div className="grid-2">
             <div className="panel">
               <div className="panel-header">
-                <h2 className="font-display" style={{ fontSize: '1.5rem' }}>
+                <h2 className="font-display portal-panel-title">
                   Personal Details
                 </h2>
               </div>
@@ -497,7 +472,7 @@ export function ClientPortalPage() {
 
             <div className="panel">
               <div className="panel-header">
-                <h2 className="font-display" style={{ fontSize: '1.5rem' }}>
+                <h2 className="font-display portal-panel-title">
                   Change Password
                 </h2>
               </div>

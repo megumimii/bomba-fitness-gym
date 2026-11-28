@@ -1,0 +1,264 @@
+/* Admin Inventory Page Layout & Modals */
+.admin-inv-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.admin-inv-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.admin-inv-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.admin-inv-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.admin-inv-stock-summary {
+  margin-bottom: 1rem;
+  color: var(--gold-primary);
+}
+
+.btn.admin-inv-submit-btn {
+  width: 100%;
+}
+
+/* Admin Inventory Card Listing & Inline Stock Stepper */
+.inventory-card {
+  height: 100%;
+}
+
+.inventory-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.inventory-card-category {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+}
+
+.inventory-card-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.inventory-card-title {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.05;
+  color: var(--text-primary);
+}
+
+.inventory-card-title a {
+  transition: color var(--transition-fast);
+}
+
+.inventory-card-title a:hover {
+  color: var(--gold-primary);
+}
+
+.inventory-card-price {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--gold-primary);
+  white-space: nowrap;
+}
+
+.inventory-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Current Stock Spinner (+ / stock / -) + Save */
+.inventory-stock-section {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-structural);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.inventory-stock-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.inventory-stock-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.inventory-stock-delta {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--gold-primary);
+}
+
+.inventory-log-move-link {
+  background: none;
+  border: none;
+  padding: 0.15rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.inventory-log-move-link:hover {
+  color: var(--gold-bright);
+  text-decoration: underline;
+}
+
+.inventory-stock-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.inventory-spinner {
+  display: inline-flex;
+  align-items: stretch;
+  flex: 1.35;
+  min-width: 0;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-steel);
+  transition: border-color var(--transition-fast);
+}
+
+.inventory-spinner.dirty {
+  border-color: var(--gold-primary);
+}
+
+.inventory-spinner-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  background-color: var(--bg-elevated);
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.inventory-spinner-btn:hover:not(:disabled) {
+  background-color: var(--gold-tint);
+  color: var(--gold-primary);
+}
+
+.inventory-spinner-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.inventory-spinner-btn-left {
+  border-right: 1px solid var(--border-strong);
+}
+
+.inventory-spinner-btn-right {
+  border-left: 1px solid var(--border-strong);
+}
+
+.inventory-spinner-input {
+  width: 100%;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  background: transparent;
+  border: none;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  padding: 0.35rem 0.25rem;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.inventory-spinner-input::-webkit-outer-spin-button,
+.inventory-spinner-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.inventory-spinner-input:focus-visible {
+  outline: 2px solid var(--gold-primary);
+  outline-offset: -2px;
+}
+
+.inventory-stock-save {
+  flex: 1;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.85rem;
+  white-space: nowrap;
+}
+
+/* Quick Action Buttons Row */
+.inventory-quick-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-structural);
+}
+
+.inventory-quick-actions .btn {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.5rem;
+  font-size: 0.85rem;
+  width: 100%;
+}
+
+@media (max-width: 26rem) {
+  .inventory-stock-row {
+    flex-direction: column;
+  }
+
+  .inventory-quick-actions {
+    grid-template-columns: 1fr;
+  }
+}
