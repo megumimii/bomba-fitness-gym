@@ -5,7 +5,7 @@ import { LoadingButton } from '../../../components/ui/LoadingButton/LoadingButto
 import './force-change-password-page.css';
 
 export function ForceChangePasswordPage() {
-  const { user, apiFetch, refreshUser, logout } = useAuth();
+  const { user, apiFetch, refreshUser, updateSessionToken, logout } = useAuth();
   const navigate = useNavigate();
 
   const [newPassword, setNewPassword] = useState('');
@@ -33,11 +33,15 @@ export function ForceChangePasswordPage() {
 
     setSubmitting(true);
     try {
-      await apiFetch('/auth/change-initial-password', {
+      const res = await apiFetch('/auth/change-initial-password', {
         method: 'POST',
         body: JSON.stringify({ newPassword })
       });
-      await refreshUser();
+      if (res.token) {
+        updateSessionToken(res.token);
+      } else {
+        await refreshUser();
+      }
       const target =
         user?.role === 'ADMIN'
           ? '/admin/dashboard'

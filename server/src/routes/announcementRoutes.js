@@ -19,10 +19,25 @@ import { AppError, asyncHandler } from '../utils/appError.js';
 const router = Router();
 const CATEGORIES = ['EVENT', 'SCHEDULE', 'PROMOTION', 'CLOSURE', 'EQUIPMENT', 'GENERAL'];
 
+const SAFE_MEDIA_URL_RE = /^(\/(uploads|assets)\/[a-zA-Z0-9._/-]+|https:\/\/[a-zA-Z0-9.-]+\/[^\s"'<>]+)$/;
+
 const mediaItemSchema = z.object({
-  url: z.string().trim().min(1).max(600),
+  url: z
+    .string()
+    .trim()
+    .min(1)
+    .max(600)
+    .regex(SAFE_MEDIA_URL_RE, 'Unsupported media URL scheme or path.'),
   type: z.enum(['image', 'video']),
   mime: z.string().trim().max(100).optional()
+});
+
+const publishSchema = z.object({
+  isPublished: z.boolean()
+});
+
+const archiveSchema = z.object({
+  archive: z.boolean().default(true)
 });
 
 function parseTags(raw) {
@@ -235,8 +250,9 @@ router.patch(
   verifyAuth,
   enforcePasswordChanged,
   requireRole('ADMIN'),
+  validateBody(publishSchema),
   asyncHandler(async (req, res) => {
-    const { isPublished } = req.body || {};
+    const { isPublished } = req.validatedBody;
     const existing = await dbAdapter.getDoc('announcements', req.params.id);
     if (!existing) {
       throw new AppError(404, 'Announcement not found.', 'NOT_FOUND');
@@ -244,7 +260,7 @@ router.patch(
 
     const nowIso = new Date().toISOString();
     const updated = await dbAdapter.updateDoc('announcements', req.params.id, {
-      isPublished: Boolean(isPublished),
+      isPublished,
       publishedAt: isPublished ? existing.publishedAt || nowIso : existing.publishedAt,
       updatedAt: nowIso
     });
@@ -266,15 +282,16 @@ router.patch(
   verifyAuth,
   enforcePasswordChanged,
   requireRole('ADMIN'),
+  validateBody(archiveSchema),
   asyncHandler(async (req, res) => {
-    const { archive = true } = req.body || {};
+    const { archive } = req.validatedBody;
     const existing = await dbAdapter.getDoc('announcements', req.params.id);
     if (!existing) {
       throw new AppError(404, 'Announcement not found.', 'NOT_FOUND');
     }
 
     const updated = await dbAdapter.updateDoc('announcements', req.params.id, {
-      isArchived: Boolean(archive),
+      isArchived: archive,
       updatedAt: new Date().toISOString()
     });
 

@@ -35,7 +35,11 @@ const commitSchema = z.object({
   clientId: z.string().trim().min(2).max(128),
   expectedAction: z.enum(['CHECK_IN', 'CHECK_OUT']),
   method: z.enum(['QR', 'MANUAL']).default('QR'),
-  qrPayload: z.string().trim().optional()
+  qrPayload: z.string().trim().max(256).optional()
+});
+
+const resetStaleSchema = z.object({
+  forceAll: z.boolean().optional().default(false)
 });
 
 function getCooldownRemaining(lastActionIso) {
@@ -167,7 +171,10 @@ router.post(
     await reconcileStaleSessions({ forceAll: false });
     const { clientId, expectedAction, method, qrPayload } = req.validatedBody;
 
-    if (method === 'QR' && qrPayload) {
+    if (method === 'QR') {
+      if (!qrPayload) {
+        throw new AppError(400, 'QR payload is required for QR attendance.', 'INVALID_QR');
+      }
       const verification = verifyClientQrPayload(qrPayload);
       if (!verification.valid || verification.uid !== clientId) {
         throw new AppError(400, 'QR verification mismatch.', 'INVALID_QR');
@@ -354,8 +361,9 @@ router.post(
   verifyAuth,
   enforcePasswordChanged,
   requireRole('ADMIN', 'ATTENDANT'),
+  validateBody(resetStaleSchema),
   asyncHandler(async (req, res) => {
-    const forceAll = Boolean(req.body?.forceAll);
+    const { forceAll } = req.validatedBody;
     const result = await reconcileStaleSessions({ forceAll, actor: req.user });
     res.json({
       message: `Closed ${result.closedCount} active session(s).`,

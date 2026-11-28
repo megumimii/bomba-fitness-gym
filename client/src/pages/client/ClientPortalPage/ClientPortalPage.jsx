@@ -18,7 +18,7 @@ import './client-portal-page.css';
 const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
 
 export function ClientPortalPage() {
-  const { user, token, apiFetch, refreshUser, logout } = useAuth();
+  const { user, token, apiFetch, refreshUser, updateSessionToken, logout } = useAuth();
   const { currentOccupancy } = useLiveOccupancy(token);
   const navigate = useNavigate();
 
@@ -32,7 +32,11 @@ export function ClientPortalPage() {
     phone: user?.phone || '',
     username: user?.username || ''
   });
-  const [passwordForm, setPasswordForm] = useState({ newPassword: '', confirmPassword: '' });
+  const [passwordForm, setPasswordForm] = useState({
+    currentPassword: '',
+    newPassword: '',
+    confirmPassword: ''
+  });
   const [notice, setNotice] = useState({ type: '', text: '' });
   const [rotatingQr, setRotatingQr] = useState(false);
   const [savingProfile, setSavingProfile] = useState(false);
@@ -104,11 +108,15 @@ export function ClientPortalPage() {
     }
     setSavingPassword(true);
     try {
-      await apiFetch('/auth/change-initial-password', {
+      const res = await apiFetch('/auth/change-initial-password', {
         method: 'POST',
-        body: JSON.stringify({ newPassword: passwordForm.newPassword })
+        body: JSON.stringify({
+          currentPassword: passwordForm.currentPassword,
+          newPassword: passwordForm.newPassword
+        })
       });
-      setPasswordForm({ newPassword: '', confirmPassword: '' });
+      if (res.token) updateSessionToken(res.token);
+      setPasswordForm({ currentPassword: '', newPassword: '', confirmPassword: '' });
       setNotice({ type: 'success', text: 'Password updated successfully.' });
     } catch (err) {
       setNotice({ type: 'error', text: err.message });
@@ -477,6 +485,18 @@ export function ClientPortalPage() {
                 </h2>
               </div>
               <form onSubmit={handleChangePassword}>
+                <div className="form-group">
+                  <label className="form-label">Current Password</label>
+                  <input
+                    className="input"
+                    type="password"
+                    required
+                    value={passwordForm.currentPassword}
+                    onChange={(e) =>
+                      setPasswordForm({ ...passwordForm, currentPassword: e.target.value })
+                    }
+                  />
+                </div>
                 <div className="form-group">
                   <label className="form-label">New Password (8+ chars, letter & number)</label>
                   <input

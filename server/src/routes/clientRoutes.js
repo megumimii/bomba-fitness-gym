@@ -16,6 +16,17 @@ import { generateRegistrationToken } from '../utils/qrCrypto.js';
 const router = Router();
 
 const MEMBERSHIP_TYPES = ['MEMBER', 'NON_MEMBER'];
+const BIDI_CONTROL_RE = /[\u200B-\u200F\u202A-\u202E\u2066-\u2069]/;
+const safeFullName = z
+  .string()
+  .trim()
+  .min(2)
+  .max(80)
+  .refine((v) => !BIDI_CONTROL_RE.test(v), 'Name contains unsupported control characters.');
+
+const archiveSchema = z.object({
+  archive: z.boolean().default(true)
+});
 
 const walkInSchema = z.object({
   username: z
@@ -25,13 +36,13 @@ const walkInSchema = z.object({
     .max(30)
     .regex(/^[a-zA-Z0-9_]+$/, 'Username may only contain letters, numbers, and underscores.'),
   email: z.string().trim().email().max(120),
-  fullName: z.string().trim().min(2).max(80),
+  fullName: safeFullName,
   phone: z.string().trim().min(7).max(24),
   membershipType: z.enum(MEMBERSHIP_TYPES).default('NON_MEMBER')
 });
 
 const updateClientSchema = z.object({
-  fullName: z.string().trim().min(2).max(80).optional(),
+  fullName: safeFullName.optional(),
   phone: z.string().trim().min(7).max(24).optional(),
   username: z
     .string()
@@ -186,7 +197,12 @@ router.post(
       clientRecord.passwordHash = createdAuth.passwordHash;
     }
 
-    await dbAdapter.setDoc('users', createdAuth.uid, clientRecord);
+    try {
+      await dbAdapter.setDoc('users', createdAuth.uid, clientRecord);
+    } catch (err) {
+      await authAdapter.disableUser(createdAuth.uid, true).catch(() => {});
+      throw err;
+    }
 
     await recordAuditLog({
       category: 'CLIENT',
@@ -211,6 +227,7 @@ router.get(
   '/:clientId',
   verifyAuth,
   enforcePasswordChanged,
+  requireRole('ADMIN', 'ATTENDANT', 'CLIENT'),
   asyncHandler(async (req, res) => {
     const { clientId } = req.params;
     if (req.user.role === 'CLIENT' && req.user.uid !== clientId) {
@@ -311,9 +328,10 @@ router.patch(
   verifyAuth,
   enforcePasswordChanged,
   requireRole('ADMIN'),
+  validateBody(archiveSchema),
   asyncHandler(async (req, res) => {
     const { clientId } = req.params;
-    const { archive = true } = req.body || {};
+    const { archive } = req.validatedBody;
 
     const client = await dbAdapter.getDoc('users', clientId);
     if (!client || client.role !== 'CLIENT') {
@@ -329,9 +347,11 @@ router.patch(
     }
 
     const nextStatus = archive ? 'ARCHIVED' : 'ACTIVE';
-    await authAdapter.disableUser(clientId, Boolean(archive));
+    await authAdapter.disableUser(clientId, archive);
+    const nextTokenVersion = (client.tokenVersion || 1) + 1;
     const updated = await dbAdapter.updateDoc('users', clientId, {
       accountStatus: nextStatus,
+      tokenVersion: nextTokenVersion,
       updatedAt: new Date().toISOString()
     });
 

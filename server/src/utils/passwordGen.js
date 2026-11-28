@@ -22,8 +22,11 @@ export function hashPasswordLocal(password) {
 }
 
 export function verifyPasswordLocal(password, storedHash) {
-  if (!storedHash || !storedHash.includes(':')) return false;
+  if (typeof password !== 'string' || typeof storedHash !== 'string' || !storedHash.includes(':')) {
+    return false;
+  }
   const [salt, keyHex] = storedHash.split(':');
+  if (!salt || !keyHex || !/^[0-9a-f]{128}$/i.test(keyHex)) return false;
   const derived = crypto.scryptSync(password, salt, 64);
   const storedKey = Buffer.from(keyHex, 'hex');
   if (derived.length !== storedKey.length) return false;

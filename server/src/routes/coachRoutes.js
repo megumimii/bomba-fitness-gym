@@ -181,20 +181,25 @@ router.patch(
   })
 );
 
+const archiveSchema = z.object({
+  archive: z.boolean().default(true)
+});
+
 router.patch(
   '/:id/archive',
   verifyAuth,
   enforcePasswordChanged,
   requireRole('ADMIN'),
+  validateBody(archiveSchema),
   asyncHandler(async (req, res) => {
-    const { archive = true } = req.body || {};
+    const { archive } = req.validatedBody;
     const existing = await dbAdapter.getDoc('coaches', req.params.id);
     if (!existing) {
       throw new AppError(404, 'Coach not found.', 'NOT_FOUND');
     }
 
     const updated = await dbAdapter.updateDoc('coaches', req.params.id, {
-      isArchived: Boolean(archive),
+      isArchived: archive,
       updatedAt: new Date().toISOString()
     });
 

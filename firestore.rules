@@ -40,10 +40,10 @@ service cloud.firestore {
       allow write: if false;
     }
 
-    // Users: strict ownership or authorized staff
+    // Users: strict ownership or Admin only (Attendants query sanitized Express API)
     match /users/{uid} {
-      allow get: if isSignedIn() && (request.auth.uid == uid || isStaff());
-      allow list: if isStaff();
+      allow get: if isSignedIn() && (request.auth.uid == uid || hasRole('ADMIN'));
+      allow list: if hasRole('ADMIN');
       allow write: if false;
     }
 

@@ -19,6 +19,12 @@ export function checkMembershipEligibility(user) {
  */
 export async function reconcileStaleSessions({ forceAll = false, actor = null } = {}) {
   const todayKey = getTodayDateKey();
+  if (!forceAll) {
+    const liveCheck = await dbAdapter.getDoc('gymStats', 'live');
+    if (liveCheck && liveCheck.currentDateKey === todayKey) {
+      return { closedCount: 0, currentOccupancy: liveCheck.currentOccupancy || 0 };
+    }
+  }
   const sessions = await dbAdapter.listCollection('attendanceSessions', (s) => s.status === 'INSIDE');
   const staleSessions = sessions.filter((s) => forceAll || s.dateKey !== todayKey);
 

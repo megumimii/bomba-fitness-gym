@@ -1,15 +1,24 @@
 import { Router } from 'express';
 import { z } from 'zod';
+import { env } from '../config/env.js';
 import { authAdapter, dbAdapter } from '../config/firebase.js';
 import { verifyAuth } from '../middleware/authMiddleware.js';
-import { authLimiter } from '../middleware/rateLimiter.js';
+import { authLimiter, loginLimiter } from '../middleware/rateLimiter.js';
 import { validateBody } from '../middleware/validate.js';
 import { recordAuditLog } from '../services/auditService.js';
 import { sanitizeUserForRole } from '../services/userProjection.js';
 import { AppError, asyncHandler } from '../utils/appError.js';
+import { verifyPasswordLocal } from '../utils/passwordGen.js';
 import { hashToken } from '../utils/qrCrypto.js';
 
 const router = Router();
+const BIDI_CONTROL_RE = /[\u200B-\u200F\u202A-\u202E\u2066-\u2069]/;
+const safeDisplayName = z
+  .string()
+  .trim()
+  .min(2)
+  .max(80)
+  .refine((v) => !BIDI_CONTROL_RE.test(v), 'Name contains unsupported control characters.');
 
 const loginSchema = z.object({
   identifier: z.string().trim().min(2).max(120),
@@ -17,6 +26,7 @@ const loginSchema = z.object({
 });
 
 const changePasswordSchema = z.object({
+  currentPassword: z.string().min(1).max(128).optional(),
   newPassword: z
     .string()
     .min(8, 'Password must be at least 8 characters.')
@@ -26,7 +36,7 @@ const changePasswordSchema = z.object({
 });
 
 const registerQrSchema = z.object({
-  token: z.string().trim().min(16).max(128),
+  token: z.string().trim().regex(/^[a-f0-9]{48}$/i, 'Invalid registration token format.'),
   username: z
     .string()
     .trim()
@@ -40,27 +50,79 @@ const registerQrSchema = z.object({
     .max(128)
     .regex(/[A-Za-z]/, 'Password must include a letter.')
     .regex(/[0-9]/, 'Password must include a number.'),
-  fullName: z.string().trim().min(2).max(80),
+  fullName: safeDisplayName,
   phone: z.string().trim().min(7).max(24)
 });
 
-// Local/Dev credential login (when Firebase Client SDK keys are placeholders)
+async function verifyFirebasePassword(email, password) {
+  if (!env.firebase.webApiKey) return false;
+  const res = await fetch(
+    `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(env.firebase.webApiKey)}`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password, returnSecureToken: false })
+    }
+  );
+  return res.ok;
+}
+
+// Credential login (Local JWT mode, or Firebase username->customToken verification)
 router.post(
   '/login',
-  authLimiter,
+  loginLimiter,
   validateBody(loginSchema),
   asyncHandler(async (req, res) => {
+    const { identifier, password } = req.validatedBody;
+
     if (dbAdapter.isFirebase()) {
-      throw new AppError(
-        400,
-        'Firebase Auth is active. Sign in via Firebase Client SDK and pass the ID token.',
-        'USE_FIREBASE_CLIENT_AUTH'
+      if (!env.firebase.webApiKey) {
+        throw new AppError(
+          400,
+          'Firebase Auth is active. Sign in with your email via Firebase Client SDK.',
+          'USE_FIREBASE_CLIENT_AUTH'
+        );
+      }
+      const normalized = identifier.toLowerCase();
+      const users = await dbAdapter.listCollection('users');
+      const user = users.find(
+        (u) => u.email?.toLowerCase() === normalized || u.username?.toLowerCase() === normalized
       );
+      const valid = user ? await verifyFirebasePassword(user.email, password) : false;
+      if (!user || !valid) {
+        await recordAuditLog({
+          category: 'AUTH',
+          action: 'LOGIN_FAILED',
+          actor: { uid: 'ANONYMOUS', fullName: identifier.slice(0, 60), role: 'PUBLIC' },
+          targetLabel: 'Firebase Login'
+        });
+        throw new AppError(401, 'Invalid username/email or password.', 'INVALID_CREDENTIALS');
+      }
+      if (user.accountStatus !== 'ACTIVE') {
+        throw new AppError(403, 'This account is archived or inactive.', 'ACCOUNT_INACTIVE');
+      }
+      const customToken = await authAdapter.createFirebaseCustomToken(user.uid, { role: user.role });
+      await recordAuditLog({
+        category: 'AUTH',
+        action: 'USER_LOGIN',
+        actor: user,
+        targetId: user.uid,
+        targetLabel: user.fullName
+      });
+      return res.json({
+        customToken,
+        user: sanitizeUserForRole(user, user.role, user.uid)
+      });
     }
 
-    const { identifier, password } = req.validatedBody;
     const result = await authAdapter.loginWithCredentials(identifier, password);
     if (!result) {
+      await recordAuditLog({
+        category: 'AUTH',
+        action: 'LOGIN_FAILED',
+        actor: { uid: 'ANONYMOUS', fullName: identifier.slice(0, 60), role: 'PUBLIC' },
+        targetLabel: 'Local Login'
+      });
       throw new AppError(401, 'Invalid username/email or password.', 'INVALID_CREDENTIALS');
     }
 
@@ -98,39 +160,55 @@ router.get('/mode', (_req, res) => {
   res.json({ authMode: dbAdapter.isFirebase() ? 'firebase' : 'local' });
 });
 
-// Lookup registered email by username or email for seamless login
-router.get(
-  '/lookup-identifier',
-  authLimiter,
+router.post(
+  '/logout',
+  verifyAuth,
   asyncHandler(async (req, res) => {
-    const raw = String(req.query.identifier || '').trim();
-    if (!raw) {
-      throw new AppError(400, 'Identifier query parameter is required.', 'IDENTIFIER_REQUIRED');
-    }
-    if (raw.includes('@')) {
-      return res.json({ email: raw.toLowerCase() });
-    }
-    const lower = raw.toLowerCase();
-    const users = await dbAdapter.listCollection('users', (u) => {
-      const uName = (u.username || '').toLowerCase();
-      return uName === lower;
+    const nextVersion = (req.user.tokenVersion || 1) + 1;
+    await authAdapter.revokeTokens(req.user.uid);
+    await dbAdapter.updateDoc('users', req.user.uid, {
+      tokenVersion: nextVersion,
+      updatedAt: new Date().toISOString()
     });
-    if (!users.length) {
-      throw new AppError(404, `No account found with username '${raw}'.`, 'USER_NOT_FOUND');
-    }
-    res.json({ email: users[0].email });
+    await recordAuditLog({
+      category: 'AUTH',
+      action: 'USER_LOGOUT',
+      actor: req.user,
+      targetId: req.user.uid,
+      targetLabel: req.user.fullName
+    });
+    res.json({ message: 'Logged out successfully.' });
   })
 );
 
 router.post(
   '/change-initial-password',
   verifyAuth,
+  authLimiter,
   validateBody(changePasswordSchema),
   asyncHandler(async (req, res) => {
-    const { newPassword } = req.validatedBody;
+    const { currentPassword, newPassword } = req.validatedBody;
+    if (!req.user.mustChangePassword) {
+      if (!currentPassword) {
+        throw new AppError(400, 'Current password is required.', 'CURRENT_PASSWORD_REQUIRED');
+      }
+      if (dbAdapter.isFirebase()) {
+        if (env.firebase.webApiKey) {
+          const ok = await verifyFirebasePassword(req.user.email, currentPassword);
+          if (!ok) {
+            throw new AppError(401, 'Current password is incorrect.', 'INVALID_CURRENT_PASSWORD');
+          }
+        }
+      } else if (!verifyPasswordLocal(currentPassword, req.user.passwordHash)) {
+        throw new AppError(401, 'Current password is incorrect.', 'INVALID_CURRENT_PASSWORD');
+      }
+    }
+
     const updatedHash = await authAdapter.updatePassword(req.user.uid, newPassword);
+    const nextTokenVersion = (req.user.tokenVersion || 1) + 1;
     const patch = {
       mustChangePassword: false,
+      tokenVersion: nextTokenVersion,
       updatedAt: new Date().toISOString()
     };
     if (updatedHash) {
@@ -147,18 +225,25 @@ router.post(
       metadata: { initialForceChange: Boolean(req.user.mustChangePassword) }
     });
 
-    res.json({
+    const response = {
       message: 'Password updated successfully.',
       user: sanitizeUserForRole(updatedUser, updatedUser.role, updatedUser.uid)
-    });
+    };
+    if (!dbAdapter.isFirebase()) {
+      response.token = authAdapter.signUserToken(updatedUser);
+    }
+    res.json(response);
   })
 );
 
 // Validate single-use 30-minute registration QR token
 router.get(
   '/register-token/:token',
-  authLimiter,
+  loginLimiter,
   asyncHandler(async (req, res) => {
+    if (!/^[a-f0-9]{48}$/i.test(String(req.params.token || ''))) {
+      throw new AppError(400, 'Invalid registration token format.', 'INVALID_TOKEN_FORMAT');
+    }
     const tokenHash = hashToken(req.params.token);
     const tokenDoc = await dbAdapter.getDoc('registrationTokens', tokenHash);
 
@@ -183,7 +268,7 @@ router.get(
 // Consume single-use registration QR token & create client profile
 router.post(
   '/register-qr',
-  authLimiter,
+  loginLimiter,
   validateBody(registerQrSchema),
   asyncHandler(async (req, res) => {
     const { token, username, email, password, fullName, phone } = req.validatedBody;

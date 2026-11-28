@@ -114,10 +114,37 @@ function clone(obj) {
   return obj === undefined ? undefined : JSON.parse(JSON.stringify(obj));
 }
 
+const RESERVED_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+function isSafeDocId(id) {
+  return (
+    typeof id === 'string' &&
+    id.length > 0 &&
+    id.length <= 128 &&
+    !RESERVED_KEYS.has(id) &&
+    !id.includes('/') &&
+    !id.includes('\\') &&
+    !id.includes('..')
+  );
+}
+
+const LOCAL_JWT_ISS = 'bomba-fitness-api';
+const LOCAL_JWT_AUD = 'bomba-fitness-client';
+const DUMMY_PASSWORD_HASH = hashPasswordLocal(crypto.randomBytes(16).toString('hex'));
+
 function signLocalJwt(payload) {
   const header = Buffer.from(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).toString('base64url');
-  const exp = Math.floor(Date.now() / 1000) + 12 * 60 * 60; // 12h
-  const body = Buffer.from(JSON.stringify({ ...payload, exp })).toString('base64url');
+  const nowSec = Math.floor(Date.now() / 1000);
+  const exp = nowSec + 12 * 60 * 60; // 12h
+  const body = Buffer.from(
+    JSON.stringify({
+      ...payload,
+      tv: payload.tv || 1,
+      iss: LOCAL_JWT_ISS,
+      aud: LOCAL_JWT_AUD,
+      iat: nowSec,
+      exp
+    })
+  ).toString('base64url');
   const sig = crypto
     .createHmac('sha256', env.authTokenSecret)
     .update(`${header}.${body}`)
@@ -128,17 +155,33 @@ function signLocalJwt(payload) {
 function verifyLocalJwt(token) {
   const parts = String(token || '').split('.');
   if (parts.length !== 3) return null;
-  const [header, body, sig] = parts;
+  const [headerB64, bodyB64, sig] = parts;
   const expected = crypto
     .createHmac('sha256', env.authTokenSecret)
-    .update(`${header}.${body}`)
+    .update(`${headerB64}.${bodyB64}`)
     .digest('base64url');
   const a = Buffer.from(sig);
   const b = Buffer.from(expected);
   if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
-  const decoded = JSON.parse(Buffer.from(body, 'base64url').toString('utf8'));
-  if (!decoded.exp || decoded.exp < Math.floor(Date.now() / 1000)) return null;
-  return decoded;
+
+  try {
+    const header = JSON.parse(Buffer.from(headerB64, 'base64url').toString('utf8'));
+    if (header?.alg !== 'HS256' || header?.typ !== 'JWT') return null;
+    const decoded = JSON.parse(Buffer.from(bodyB64, 'base64url').toString('utf8'));
+    const nowSec = Math.floor(Date.now() / 1000);
+    if (
+      typeof decoded?.uid !== 'string' ||
+      decoded.iss !== LOCAL_JWT_ISS ||
+      decoded.aud !== LOCAL_JWT_AUD ||
+      !decoded.exp ||
+      decoded.exp < nowSec
+    ) {
+      return null;
+    }
+    return decoded;
+  } catch {
+    return null;
+  }
 }
 
 // ---------- Unified Database Adapter ----------
@@ -146,12 +189,14 @@ export const dbAdapter = {
   isFirebase: () => usingFirebase,
 
   async getDoc(collection, id) {
+    if (!isSafeDocId(id)) return null;
     if (usingFirebase) {
       const snap = await firestore.collection(collection).doc(id).get();
       return snap.exists ? { id: snap.id, ...snap.data() } : null;
     }
     const db = ensureLocalDb();
-    const record = db[collection]?.[id];
+    const col = db[collection];
+    const record = col && Object.hasOwn(col, id) ? col[id] : undefined;
     return record ? { id, ...clone(record) } : null;
   },
 
@@ -168,6 +213,9 @@ export const dbAdapter = {
   },
 
   async setDoc(collection, id, data) {
+    if (!isSafeDocId(id)) {
+      throw new Error('Invalid document ID');
+    }
     if (usingFirebase) {
       await firestore.collection(collection).doc(id).set(data);
       return { id, ...data };
@@ -180,18 +228,22 @@ export const dbAdapter = {
   },
 
   async updateDoc(collection, id, patch) {
+    if (!isSafeDocId(id)) {
+      throw new Error('Invalid document ID');
+    }
     if (usingFirebase) {
       await firestore.collection(collection).doc(id).update(patch);
       const updated = await firestore.collection(collection).doc(id).get();
       return { id: updated.id, ...updated.data() };
     }
     const db = ensureLocalDb();
-    if (!db[collection]?.[id]) {
+    const col = db[collection];
+    if (!col || !Object.hasOwn(col, id)) {
       throw new Error(`Document ${collection}/${id} not found`);
     }
-    db[collection][id] = { ...db[collection][id], ...clone(patch) };
+    col[id] = { ...col[id], ...clone(patch) };
     persistLocalDb();
-    return { id, ...clone(db[collection][id]) };
+    return { id, ...clone(col[id]) };
   },
 
   async addDoc(collection, data) {
@@ -204,14 +256,17 @@ export const dbAdapter = {
       return firestore.runTransaction(async (tx) => {
         const txWrapper = {
           async get(collection, id) {
+            if (!isSafeDocId(id)) return null;
             const ref = firestore.collection(collection).doc(id);
             const snap = await tx.get(ref);
             return snap.exists ? { id: snap.id, ...snap.data() } : null;
           },
           set(collection, id, data) {
+            if (!isSafeDocId(id)) throw new Error('Invalid document ID');
             tx.set(firestore.collection(collection).doc(id), data);
           },
           update(collection, id, patch) {
+            if (!isSafeDocId(id)) throw new Error('Invalid document ID');
             tx.update(firestore.collection(collection).doc(id), patch);
           }
         };
@@ -227,19 +282,24 @@ export const dbAdapter = {
 
       const txWrapper = {
         async get(collection, id) {
-          const rec = snapshot[collection]?.[id];
+          if (!isSafeDocId(id)) return null;
+          const col = snapshot[collection];
+          const rec = col && Object.hasOwn(col, id) ? col[id] : undefined;
           return rec ? { id, ...clone(rec) } : null;
         },
         set(collection, id, data) {
+          if (!isSafeDocId(id)) throw new Error('Invalid document ID');
           if (!snapshot[collection]) snapshot[collection] = {};
           snapshot[collection][id] = clone(data);
           pendingOps.push({ type: 'set', collection, id, data: clone(data) });
         },
         update(collection, id, patch) {
-          if (!snapshot[collection]?.[id]) {
+          if (!isSafeDocId(id)) throw new Error('Invalid document ID');
+          const col = snapshot[collection];
+          if (!col || !Object.hasOwn(col, id)) {
             throw new Error(`Document ${collection}/${id} not found`);
           }
-          snapshot[collection][id] = { ...snapshot[collection][id], ...clone(patch) };
+          col[id] = { ...col[id], ...clone(patch) };
           pendingOps.push({ type: 'update', collection, id, patch: clone(patch) });
         }
       };
@@ -292,6 +352,7 @@ export const authAdapter = {
   async updatePassword(uid, newPassword) {
     if (usingFirebase) {
       await firebaseAuth.updateUser(uid, { password: newPassword });
+      await firebaseAuth.revokeRefreshTokens(uid);
       return null;
     }
     return hashPasswordLocal(newPassword);
@@ -300,7 +361,30 @@ export const authAdapter = {
   async disableUser(uid, disabled) {
     if (usingFirebase) {
       await firebaseAuth.updateUser(uid, { disabled });
+      if (disabled) {
+        await firebaseAuth.revokeRefreshTokens(uid);
+      }
     }
+  },
+
+  async revokeTokens(uid) {
+    if (usingFirebase) {
+      await firebaseAuth.revokeRefreshTokens(uid);
+    }
+  },
+
+  async createFirebaseCustomToken(uid, claims = {}) {
+    if (!usingFirebase) return null;
+    return firebaseAuth.createCustomToken(uid, claims);
+  },
+
+  signUserToken(user) {
+    return signLocalJwt({
+      uid: user.uid,
+      email: user.email,
+      role: user.role,
+      tv: user.tokenVersion || 1
+    });
   },
 
   async verifyToken(token) {
@@ -323,11 +407,10 @@ export const authAdapter = {
         u.email?.toLowerCase() === normalized ||
         u.username?.toLowerCase() === normalized
     );
-    if (!user) return null;
 
-    if (usingFirebase) {
-      // In Firebase mode, frontend signs in with Firebase Client SDK and sends ID token to /api/auth/me.
-      // This endpoint remains available for local/dev credential login when Firebase keys aren't set.
+    if (!user || usingFirebase) {
+      // Equalize scrypt work on unknown identifiers to avoid timing enumeration
+      verifyPasswordLocal(String(password || ''), DUMMY_PASSWORD_HASH);
       return null;
     }
 
@@ -335,11 +418,7 @@ export const authAdapter = {
       return null;
     }
 
-    const token = signLocalJwt({
-      uid: user.uid,
-      email: user.email,
-      role: user.role
-    });
+    const token = this.signUserToken(user);
     return { token, user };
   }
 };
@@ -359,8 +438,11 @@ export const storageAdapter = {
       return `https://storage.googleapis.com/${firebaseBucket.name}/${storagePath}`;
     }
 
+    const rootWithSep = LOCAL_UPLOAD_ROOT.endsWith(path.sep)
+      ? LOCAL_UPLOAD_ROOT
+      : LOCAL_UPLOAD_ROOT + path.sep;
     const targetPath = path.resolve(LOCAL_UPLOAD_ROOT, storagePath);
-    if (!targetPath.startsWith(LOCAL_UPLOAD_ROOT)) {
+    if (!targetPath.startsWith(rootWithSep)) {
       throw new Error('Invalid upload path');
     }
     fs.mkdirSync(path.dirname(targetPath), { recursive: true });

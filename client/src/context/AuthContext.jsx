@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { signInWithEmailAndPassword, signOut } from 'firebase/auth';
+import { signInWithCustomToken, signInWithEmailAndPassword, signOut } from 'firebase/auth';
 import { firebaseAuth, isFirebaseClientConfigured } from '../config/firebase.js';
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
@@ -65,26 +65,25 @@ export function AuthProvider({ children }) {
   }, [token, loadSession]);
 
   const login = async (identifier, password) => {
-    let resolvedEmail = identifier.trim();
+    const trimmed = identifier.trim();
 
     if (isFirebaseClientConfigured && firebaseAuth) {
-      // If user passed a username instead of an email, resolve to registered email
-      if (!resolvedEmail.includes('@')) {
-        try {
-          const lookup = await fetch(`${API_BASE}/auth/lookup-identifier?identifier=${encodeURIComponent(resolvedEmail)}`);
-          if (lookup.ok) {
-            const data = await lookup.json();
-            if (data.email) {
-              resolvedEmail = data.email;
-            }
-          }
-        } catch {
-          // Fall through to firebase attempt
-        }
-      }
-
       try {
-        const cred = await signInWithEmailAndPassword(firebaseAuth, resolvedEmail, password);
+        let cred;
+        if (trimmed.includes('@')) {
+          cred = await signInWithEmailAndPassword(firebaseAuth, trimmed, password);
+        } else {
+          const res = await fetch(`${API_BASE}/auth/login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ identifier: trimmed, password })
+          });
+          const loginData = await res.json().catch(() => ({}));
+          if (!res.ok || !loginData.customToken) {
+            throw new Error(loginData.error || 'Invalid email/username or password.');
+          }
+          cred = await signInWithCustomToken(firebaseAuth, loginData.customToken);
+        }
         const idToken = await cred.user.getIdToken(true);
         localStorage.setItem(TOKEN_STORAGE_KEY, idToken);
         setToken(idToken);
@@ -97,10 +96,10 @@ export function AuthProvider({ children }) {
           err.code === 'auth/wrong-password' ||
           err.code === 'auth/user-not-found'
         ) {
-          throw new Error('Invalid email/username or password. Note that passwords are case-sensitive and end with ! (e.g. Admin@Bomba2026!)');
+          throw new Error('Invalid email/username or password.');
         }
         if (err.code === 'auth/invalid-email') {
-          throw new Error(`'${resolvedEmail}' is not a valid email address.`);
+          throw new Error('Please enter a valid email address.');
         }
         throw new Error(err.message || 'Authentication failed');
       }
@@ -109,7 +108,7 @@ export function AuthProvider({ children }) {
     const res = await fetch(`${API_BASE}/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ identifier, password })
+      body: JSON.stringify({ identifier: trimmed, password })
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
@@ -122,12 +121,25 @@ export function AuthProvider({ children }) {
   };
 
   const logout = async () => {
+    if (token) {
+      await fetch(`${API_BASE}/auth/logout`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}` }
+      }).catch(() => {});
+    }
     if (isFirebaseClientConfigured && firebaseAuth) {
       await signOut(firebaseAuth).catch(() => {});
     }
     localStorage.removeItem(TOKEN_STORAGE_KEY);
     setToken(null);
     setUser(null);
+  };
+
+  const updateSessionToken = (nextToken) => {
+    if (nextToken) {
+      localStorage.setItem(TOKEN_STORAGE_KEY, nextToken);
+      setToken(nextToken);
+    }
   };
 
   const refreshUser = async () => {
@@ -145,6 +157,7 @@ export function AuthProvider({ children }) {
         login,
         logout,
         refreshUser,
+        updateSessionToken,
         apiFetch,
         isFirebaseMode: isFirebaseClientConfigured
       }}

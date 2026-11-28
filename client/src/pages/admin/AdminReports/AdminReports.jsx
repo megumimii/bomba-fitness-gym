@@ -21,7 +21,9 @@ function getManilaToday() {
 }
 
 function escapeCsvCell(value) {
-  const str = String(value ?? '');
+  const raw = String(value ?? '');
+  // Neutralize spreadsheet formula injection (=, @, tab, CR, or non-numeric +/-)
+  const str = /^[=@\t\r]|^[+-](?!\d+(\.\d+)?$)/.test(raw) ? `'${raw}` : raw;
   if (/[",\r\n]/.test(str)) {
     return `"${str.replace(/"/g, '""')}"`;
   }

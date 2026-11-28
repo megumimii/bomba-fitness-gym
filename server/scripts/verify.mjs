@@ -148,9 +148,10 @@ async function runTests() {
   });
   assert.strictEqual(changePwd.status, 200);
   assert.strictEqual(changePwd.data.user.mustChangePassword, false);
+  const rotatedToken = changePwd.data.token || walkInToken;
 
   const allowedHistory = await api('/attendance/history', {
-    headers: { Authorization: `Bearer ${walkInToken}` }
+    headers: { Authorization: `Bearer ${rotatedToken}` }
   });
   assert.strictEqual(allowedHistory.status, 200);
 

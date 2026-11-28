@@ -14,6 +14,10 @@ import { generateTemporaryPassword } from '../utils/passwordGen.js';
 
 const router = Router();
 
+const staffStatusSchema = z.object({
+  accountStatus: z.enum(['ACTIVE', 'ARCHIVED'])
+});
+
 const createStaffSchema = z.object({
   username: z
     .string()
@@ -95,7 +99,12 @@ router.post(
       staffRecord.passwordHash = createdAuth.passwordHash;
     }
 
-    await dbAdapter.setDoc('users', createdAuth.uid, staffRecord);
+    try {
+      await dbAdapter.setDoc('users', createdAuth.uid, staffRecord);
+    } catch (err) {
+      await authAdapter.disableUser(createdAuth.uid, true).catch(() => {});
+      throw err;
+    }
     await recordAuditLog({
       category: 'STAFF',
       action: 'STAFF_ACCOUNT_CREATED',
@@ -116,13 +125,10 @@ router.patch(
   verifyAuth,
   enforcePasswordChanged,
   requireRole('ADMIN'),
+  validateBody(staffStatusSchema),
   asyncHandler(async (req, res) => {
     const { uid } = req.params;
-    const { accountStatus } = req.body || {};
-
-    if (!['ACTIVE', 'ARCHIVED'].includes(accountStatus)) {
-      throw new AppError(400, 'Invalid account status.', 'INVALID_STATUS');
-    }
+    const { accountStatus } = req.validatedBody;
     if (uid === req.user.uid && accountStatus !== 'ACTIVE') {
       throw new AppError(400, 'You cannot deactivate your own active admin account.', 'SELF_LOCKOUT');
     }
@@ -135,6 +141,7 @@ router.patch(
     await authAdapter.disableUser(uid, accountStatus !== 'ACTIVE');
     const updated = await dbAdapter.updateDoc('users', uid, {
       accountStatus,
+      tokenVersion: (target.tokenVersion || 1) + 1,
       updatedAt: new Date().toISOString()
     });
 

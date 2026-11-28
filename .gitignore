@@ -29,3 +29,6 @@ server/data/local-db.json
 npm-debug.log*
 .DS_Store
 Thumbs.db
+
+# Agent Skills
+.agents/

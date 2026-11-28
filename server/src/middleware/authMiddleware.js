@@ -29,6 +29,10 @@ export const verifyAuth = asyncHandler(async (req, _res, next) => {
     throw new AppError(403, 'Account is archived or suspended.', 'ACCOUNT_INACTIVE');
   }
 
+  if (!dbAdapter.isFirebase() && (decoded.tv || 1) !== (user.tokenVersion || 1)) {
+    throw new AppError(401, 'Session has been revoked. Please sign in again.', 'TOKEN_REVOKED');
+  }
+
   req.user = user;
   next();
 });
@@ -42,7 +46,8 @@ export const optionalAuth = async (req, _res, next) => {
   try {
     const decoded = await authAdapter.verifyToken(token);
     const user = await dbAdapter.getDoc('users', decoded.uid);
-    req.user = user && user.accountStatus === 'ACTIVE' ? user : null;
+    const versionOk = dbAdapter.isFirebase() || (decoded.tv || 1) === (user?.tokenVersion || 1);
+    req.user = user && user.accountStatus === 'ACTIVE' && versionOk ? user : null;
   } catch {
     req.user = null;
   }

@@ -6,11 +6,13 @@ import { LoadingButton } from '../../../components/ui/LoadingButton/LoadingButto
 import { GYM_INFO } from '../../../utils/formatters.js';
 import './login-page.css';
 
-const QUICK_ACCOUNTS = [
-  { role: 'Admin', email: 'admin@bombafitnessgym.com', pass: 'Admin@Bomba2026!' },
-  { role: 'Attendant', email: 'desk@bombafitnessgym.com', pass: 'Attendant@Bomba2026!' },
-  { role: 'Client', email: 'juan@example.com', pass: 'Client@Bomba2026!' }
-];
+const QUICK_ACCOUNTS = import.meta.env.DEV
+  ? [
+      { role: 'Admin', email: 'admin@bombafitnessgym.com', pass: 'Admin@Bomba2026!' },
+      { role: 'Attendant', email: 'desk@bombafitnessgym.com', pass: 'Attendant@Bomba2026!' },
+      { role: 'Client', email: 'juan@example.com', pass: 'Client@Bomba2026!' }
+    ]
+  : [];
 
 export function LoginPage() {
   const { login } = useAuth();
@@ -146,23 +148,25 @@ export function LoginPage() {
             </LoadingButton>
           </form>
 
-          {/* Quick-Fill Accounts */}
-          <div className="login-quick-section">
-            <div className="login-quick-heading font-mono">Quick Fill Accounts</div>
-            <div className="login-quick-list">
-              {QUICK_ACCOUNTS.map((acct) => (
-                <button
-                  key={acct.role}
-                  type="button"
-                  onClick={() => fillQuick(acct.email, acct.pass)}
-                  className="login-quick-row"
-                >
-                  <span className="login-quick-role font-mono">{acct.role}</span>
-                  <span className="login-quick-email">{acct.email}</span>
-                </button>
-              ))}
+          {/* Quick-Fill Accounts (Dev Only) */}
+          {QUICK_ACCOUNTS.length > 0 && (
+            <div className="login-quick-section">
+              <div className="login-quick-heading font-mono">Quick Fill Accounts</div>
+              <div className="login-quick-list">
+                {QUICK_ACCOUNTS.map((acct) => (
+                  <button
+                    key={acct.role}
+                    type="button"
+                    onClick={() => fillQuick(acct.email, acct.pass)}
+                    className="login-quick-row"
+                  >
+                    <span className="login-quick-role font-mono">{acct.role}</span>
+                    <span className="login-quick-email">{acct.email}</span>
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
 
           <p className="login-footer">
             New to Bomba Fitness Gym? Ask the front desk for a walk-in registration QR code.
